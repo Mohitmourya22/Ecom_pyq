@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce &amp; Strategic IT PYQ Master Guide (2023–2025) — D000726(033)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  /* Light Mode - Warm Paper & Forest */
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2F0EA;
+  --bg-code: #1A1D1B;
+  --accent-primary: #2D5A4C;
+  --accent-primary-hover: #22453A;
+  --accent-secondary: #D97736;
+  --accent-soft: rgba(45, 90, 76, 0.10);
+  --accent-border: rgba(45, 90, 76, 0.35);
+  --secondary-soft: rgba(217, 119, 54, 0.12);
+  --text-primary: #1A1D1B;
+  --text-secondary: #5C635E;
+  --text-muted: #767E78;
+  --text-on-accent: #FFFFFF;
+  --border-subtle: #E4E2DC;
+  --border-strong: #CFCBC2;
+  --status-success: #2E7D32;
+  --status-success-soft: rgba(46, 125, 50, 0.12);
+  --status-error: #C62828;
+
+  --shadow-sm: 0 2px 8px rgba(26, 29, 27, 0.05);
+  --shadow-md: 0 10px 30px rgba(26, 29, 27, 0.08);
+  --shadow-featured: 0 14px 36px rgba(45, 90, 76, 0.14);
+  --pill-dark-bg: #1A1D1B;
+  --pill-dark-text: #FAF9F6;
+  --kw-underline: #D97736;
+
+  /* SVG Diagram Tokens */
+  --svg-bg: #FAF9F6;
+  --svg-card: #FFFFFF;
+  --svg-border: #2D5A4C;
+  --svg-accent: #D97736;
+  --svg-accent-soft: #EFECE4;
+  --svg-text: #1A1D1B;
+  --svg-muted: #5C635E;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode - Golden Black */
+  --bg-canvas: #070708;
+  --bg-surface: #11100E;
+  --bg-elevated: #191713;
+  --bg-code: #050506;
+  --accent-primary: #EAB308;
+  --accent-primary-hover: #FBBF24;
+  --accent-secondary: #F59E0B;
+  --accent-soft: rgba(234, 179, 8, 0.14);
+  --accent-border: rgba(234, 179, 8, 0.50);
+  --secondary-soft: rgba(245, 158, 11, 0.16);
+  --text-primary: #FAF5E8;
+  --text-secondary: #D4CBB8;
+  --text-muted: #9A907D;
+  --text-on-accent: #090806;
+  --border-subtle: rgba(212, 175, 55, 0.18);
+  --border-strong: rgba(212, 175, 55, 0.36);
+  --status-success: #66BB6A;
+  --status-success-soft: rgba(102, 187, 106, 0.14);
+  --status-error: #EF5350;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.65);
+  --shadow-featured: 0 16px 42px rgba(234, 179, 8, 0.16);
+  --pill-dark-bg: #191713;
+  --pill-dark-text: #FBBF24;
+  --kw-underline: #FBBF24;
+
+  /* SVG Diagram Tokens (Golden Black) */
+  --svg-bg: #0C0B09;
+  --svg-card: #171511;
+  --svg-border: #B48A1E;
+  --svg-accent: #FBBF24;
+  --svg-accent-soft: #262011;
+  --svg-text: #FAF5E8;
+  --svg-muted: #B6AA94;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  padding-bottom: 92px;
+}
+
+.serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Top Announcement Pill Bar */
+.top-banner {
+  background: var(--pill-dark-bg);
+  color: var(--pill-dark-text);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.top-banner-pill {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.top-banner-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+}
+
+/* Floating Header Navbar */
+.nav-wrap {
+  max-width: 1240px;
+  margin: 18px auto 0;
+  padding: 0 18px;
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+}
+
+.navbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-title span {
+  color: var(--accent-secondary);
+}
+
+[data-theme="dark"] .brand-title span {
+  color: var(--accent-primary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.nav-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Main Container */
+.container {
+  max-width: 1240px;
+  margin: 28px auto 0;
+  padding: 0 18px;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  max-width: 840px;
+  margin: 0 auto 28px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  border: 1px solid var(--accent-secondary);
+  color: var(--accent-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+[data-theme="dark"] .hero-eyebrow {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-primary);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Stats & Filter Bar */
+.toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.search-box {
+  flex: 1 1 260px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 9px 14px 9px 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-primary);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-chip.active {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+.progress-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.progress-bar-mini {
+  width: 68px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* 3-Column Card Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 980px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.q-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 26px 22px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.q-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.q-card.featured {
+  border: 2px solid var(--accent-primary);
+  box-shadow: var(--shadow-featured);
+}
+
+.featured-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-secondary);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .featured-badge {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.q-card-top {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.q-unit-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.q-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.q-card-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.q-meta-list {
+  list-style: none;
+  margin: 14px 0 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.q-meta-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.q-meta-label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.q-card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.q-card-actions .btn-open {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.q-card.featured .btn-open {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border: none;
+}
+
+.q-card.featured .btn-open:hover {
+  background: var(--accent-primary-hover);
+}
+
+.q-card:not(.featured) .btn-open {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.q-card:not(.featured) .btn-open:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.btn-master {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.15s ease;
+}
+
+.btn-master.done {
+  background: var(--status-success-soft);
+  border-color: var(--status-success);
+  color: var(--status-success);
+}
+
+/* Single-Page Exam Answer Sheet View */
+.single-page-wrap {
+  display: none;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.single-page-wrap.active {
+  display: block;
+}
+
+.sheet-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.answer-sheet {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+  padding: 34px 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .answer-sheet {
+    padding: 22px 16px;
+  }
+}
+
+.sheet-header {
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+
+.sheet-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.badge-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-primary);
+}
+
+.sheet-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.sheet-pyq-years {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 5-Step Exam Sections */
+.step-block {
+  margin-bottom: 26px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kw {
+  text-decoration: underline;
+  text-decoration-color: var(--kw-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.diagram-box {
+  background: var(--svg-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.bullet-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+}
+
+.bullet-list li strong {
+  color: var(--text-primary);
+}
+
+/* Comparison Table (8-Point Exam Differentiation) */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+}
+
+table.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+table.diff-table th {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+table.diff-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+table.diff-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.diff-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  width: 24%;
+}
+
+/* Code Block */
+.code-wrap {
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-code);
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #E4E2DC;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+pre.code-block {
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #FAF9F6;
+}
+
+.real-life-box {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent-secondary);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .real-life-box {
+  border-left-color: var(--accent-primary);
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+/* Floating Bottom Dock */
+.bottom-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  border-radius: 999px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 50;
+  max-width: 95vw;
+  overflow-x: auto;
+}
+
+.dock-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.dock-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.dock-btn.primary {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+/* Modal for 5-Step Exam Blueprint */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  max-width: 620px;
+  width: 100%;
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 18px;
+  color: var(--text-muted);
+}
+
+@media print {
+  .top-banner, .nav-wrap, .bottom-dock, .sheet-topbar, .sheet-footer, .copy-btn {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    padding: 0;
+  }
+  .answer-sheet {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+  .step-block {
+    break-inside: avoid;
+  }
+}
+
+/* PYQ Analysis Modal & Exact Question Mapping Box */
+.modal-card.modal-wide {
+  max-width: 880px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-scroll {
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analysis-unit-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.analysis-unit-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.analysis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.analysis-row {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.analysis-qtext {
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.analysis-qmeta {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.exact-pyq-box {
+  margin-top: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.exact-pyq-box h4 {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.exact-pyq-box ul {
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Top Announcement Pill -->
+  <div class="top-banner">
+    <span>🛒 <strong>D000726(033)</strong> E-Commerce &amp; Strategic IT • 59 Official PYQs Analyzed (2023, 2024, 2025)</span>
+    <button class="top-banner-pill" id="btnOpenAnalysis">📊 View Full PYQ Analysis (59 Qs) →</button>
+  </div>
+
+  <!-- Floating Rounded Navbar -->
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a class="brand" id="brandHome" href="#top">
+        <div class="brand-icon">EC</div>
+        <div class="brand-title">ECom<span>Hero</span></div>
+      </a>
+
+      <div class="nav-links" id="unitNav">
+        <button class="nav-btn active" data-unit="ALL">All Units</button>
+        <button class="nav-btn" data-unit="1">Unit I</button>
+        <button class="nav-btn" data-unit="2">Unit II</button>
+        <button class="nav-btn" data-unit="3">Unit III</button>
+        <button class="nav-btn" data-unit="4">Unit IV</button>
+        <button class="nav-btn" data-unit="5">Unit V</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Warm Paper &amp; Forest / Golden Black Mode">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Golden Black</span>
+        </button>
+        <button class="btn-outline" id="btnOpenBlueprint">5-Step Template</button>
+        <button class="btn-primary" id="btnNavAnalysis">📊 PYQ Map</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="hero-eyebrow">🎯 B.Tech 7th Sem (IT Branch) • 59 PYQs → 22 Single-Page Exam Answers</div>
+      <h1>Master Every <span style="color:var(--accent-secondary)">E-Commerce PYQ</span> in One Visual Page</h1>
+      <p>Every question from <strong>Nov–Dec 2023, 2024 &amp; 2025</strong> structured with the <strong>5-Step Exam Answer Template</strong>: underlined keywords, neat SVG architecture diagrams, bulleted working principles, <strong>8-point comparison tables</strong>, and real-world Indian &amp; global e-commerce examples.</p>
+    </section>
+
+    <!-- Index Toolbar & Cards Grid -->
+    <section id="indexView">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search topics or exact PYQ questions (e.g. IRCTC, IndiaTimes, CGI, 802.3, 2025)..." />
+        </div>
+
+        <div class="filter-pills" id="yearPills">
+          <button class="filter-chip year-chip active" data-year="ALL">All Years</button>
+          <button class="filter-chip year-chip" data-year="2025">2025</button>
+          <button class="filter-chip year-chip" data-year="2024">2024</button>
+          <button class="filter-chip year-chip" data-year="2023">2023</button>
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-chip status-chip active" data-filter="all">All (22)</button>
+          <button class="filter-chip status-chip" data-filter="high">🔥 High-Yield</button>
+          <button class="filter-chip status-chip" data-filter="unmastered">⏳ To Study</button>
+          <button class="filter-chip status-chip" data-filter="mastered">✅ Mastered</button>
+        </div>
+
+        <div class="progress-pill">
+          <span id="progressText">0 / 22 Mastered</span>
+          <div class="progress-bar-mini"><div class="progress-bar-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- Single-Page Answer Sheet View -->
+    <section class="single-page-wrap" id="singlePageView">
+      <div class="sheet-topbar">
+        <button class="btn-outline" id="btnBackToGrid">← Back to All PYQs</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-outline" id="btnPrevQ">← Prev</button>
+          <button class="btn-outline" id="btnNextQ">Next →</button>
+          <button class="btn-outline" id="btnPrintSheet">🖨️ Print Sheet</button>
+          <button class="btn-primary" id="btnSheetMaster">✓ Mark Mastered</button>
+        </div>
+      </div>
+
+      <article class="answer-sheet" id="answerSheetContent"></article>
+
+      <div class="sheet-footer">
+        <button class="btn-outline" id="btnBackBottom">← All Questions</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" id="btnPrevBottom">← Previous Topic</button>
+          <button class="btn-primary" id="btnNextBottom">Next Topic →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Dock -->
+  <div class="bottom-dock">
+    <button class="dock-btn primary" id="dockGrid">📚 All PYQs</button>
+    <button class="dock-btn" id="dockAnalysis">📊 59-Q Map</button>
+    <button class="dock-btn" id="dockHighYield">🔥 High-Yield</button>
+    <button class="dock-btn" id="dockRandom">🎲 Random Q</button>
+    <button class="dock-btn" id="dockTheme">🌓 Theme</button>
+  </div>
+
+  <!-- 5-Step Exam Template Modal -->
+  <div class="modal-backdrop" id="blueprintModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 class="serif" style="font-size:24px;">💡 Universal 5-Step Exam Template</h2>
+        <button class="btn-outline" id="btnCloseModal">✕</button>
+      </div>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;">
+        Use this exact 5-step layout on your 4-mark and 8-mark university answer sheets to score maximum marks:
+      </p>
+      <ol class="bullet-list" style="margin-bottom:18px;">
+        <li><strong>Definition &amp; Purpose:</strong> Write 2–3 crisp sentences and <u class="kw">underline key technical terms</u> with a pen/pencil.</li>
+        <li><strong>Standard Architecture / Flow Diagram:</strong> Draw a clean, labeled block diagram or protocol flow inside a neat box.</li>
+        <li><strong>Key Components / Working Principle:</strong> Use 4–5 structured bullet points with bold lead-ins.</li>
+        <li><strong>Comparison / Differentiation Table (8 Points):</strong> Always include a <em>"Basis of Differentiation"</em> column with 8 clear points for full 8-mark credit.</li>
+        <li><strong>Real-World Application / Code Example:</strong> End with a practical case study (IRCTC, Amazon, IndiaTimes, Sun) or HTML/HTTP/Protocol snippet.</li>
+      </ol>
+      <button class="btn-primary" style="width:100%;" id="btnGotItModal">Got It — Let's Study!</button>
+    </div>
+  </div>
+
+  <!-- Complete 59-Question PYQ Analysis Modal -->
+  <div class="modal-backdrop" id="analysisModal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 class="serif" style="font-size:24px;">📊 Complete PYQ Analysis (2023–2025 • 59 Questions)</h2>
+          <p style="font-size:13px; color:var(--text-muted);">Every single question from your uploaded PDFs mapped 1-to-1 to its 1-Page Answer Sheet.</p>
+        </div>
+        <button class="btn-outline" id="btnCloseAnalysis">✕</button>
+      </div>
+      <div class="analysis-scroll" id="analysisContent"></div>
+    </div>
+  </div>
+
+  <script>
+// =========================================================================
+// COMPLETE 22-TOPIC E-COMMERCE & STRATEGIC IT PYQ DATABASE (D000726(033))
+// Papers Covered: Nov-Dec 2023, Nov-Dec 2024, Nov-Dec 2025
+// =========================================================================
+const PYQ_DATA = [
+  // ======================== UNIT I ========================
+  {
+    id: "u1-ecom-drivers-barriers",
+    unit: 1,
+    title: "E-Commerce: Process, Key Drivers & Barriers",
+    subtitle: "Definition, End-to-End Transaction Process, Driving Forces & Limitations",
+    years: "2023 ND 1(a) [4M], 2024 ND 1(a)(b) [4M+8M], 2025 ND 1(a)(d) [4M+8M]",
+    freq: 3,
+    marks: "4M / 8M",
+    def: `<u class="kw">Electronic Commerce (E-Commerce)</u> is the buying, selling, and exchanging of goods, services, and information over computer networks such as the Internet. Its core purpose is to automate <u class="kw">end-to-end commercial transactions</u>—from product discovery and digital ordering to electronic payment and fulfillment—while reducing operational costs and geographic boundaries.`,
+    diagramCaption: "Fig 1.1: End-to-End E-Commerce Transaction Process & Driving Forces",
+    svg: `<svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="175" rx="12" fill="var(--svg-bg)"/>
+      <rect x="28" y="38" width="155" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="105" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">1. Discovery</text>
+      <text x="105" y="88" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Catalog &amp; Search</text>
+      <line x1="183" y1="76" x2="213" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="213" y="38" width="155" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="290" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2. Order &amp; Cart</text>
+      <text x="290" y="88" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Pricing &amp; Tax Calc</text>
+      <line x1="368" y1="76" x2="398" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="398" y="38" width="155" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="475" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">3. E-Payment</text>
+      <text x="475" y="88" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">UPI / Card Gateway</text>
+      <line x1="553" y1="76" x2="583" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="583" y="38" width="149" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="657" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">4. Fulfillment</text>
+      <text x="657" y="88" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">Logistics &amp; Tracking</text>
+      <text x="380" y="148" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--svg-muted)">Drivers: 24/7 Reach, 4G/5G, Digital Payments  |  Barriers: Security, Trust, Digital Divide</text>
+    </svg>`,
+    bullets: [
+      `<strong>E-Commerce Process (4 Stages):</strong> (1) Information Sharing (catalogs), (2) Order Placement (cart &amp; checkout), (3) Electronic Payment (UPI/cards/wallets), and (4) Delivery &amp; After-Sales Support.`,
+      `<strong>Key Drivers (Market &amp; Tech):</strong> Economic globalization, 24×7 global market reach, lower overhead vs physical stores, smartphone/4G penetration, and instant digital payment rails.`,
+      `<strong>Technical Barriers:</strong> Inadequate rural bandwidth, cybersecurity threats (phishing, data breaches), and lack of uniform technical standards across legacy systems.`,
+      `<strong>Non-Technical Barriers:</strong> Consumer trust deficit (inability to touch/feel goods), high logistics/return costs, legal/taxation ambiguity, and resistance to change.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Key Drivers of E-Commerce", "Barriers to E-Commerce"],
+    tableRows: [
+      ["1. Market Reach", "Expands local shops to global 24×7 markets", "Language, currency &amp; shipping customs hurdles"],
+      ["2. Cost Structure", "Eliminates physical showroom &amp; middleman costs", "High initial IT setup &amp; last-mile delivery costs"],
+      ["3. Customer Experience", "Personalized recommendations &amp; instant search", "Inability to physically inspect product quality"],
+      ["4. Payment Ecosystem", "Fast UPI, net-banking &amp; one-click checkout", "Fear of online card fraud &amp; payment failures"],
+      ["5. Infrastructure", "Widespread 4G/5G &amp; affordable smartphones", "Poor broadband connectivity in remote areas"],
+      ["6. Operational Speed", "Automated inventory &amp; instant order processing", "Supply-chain delays &amp; reverse-logistics returns"],
+      ["7. Trust &amp; Security", "SSL/TLS encryption &amp; verified buyer reviews", "Phishing, fake sellers &amp; privacy concerns"],
+      ["8. Legal Framework", "IT Act 2000 recognition of e-contracts", "Cross-border jurisdiction &amp; GST compliance complexity"]
+    ],
+    realWorld: `<strong>Flipkart &amp; Amazon India</strong> overcame the trust barrier using <strong>Cash-on-Delivery (CoD)</strong> and 7-day open-box return policies, while <strong>UPI</strong> accelerated digital checkout.`,
+    codeLang: "json",
+    code: `{
+  "order_id": "ORD-2025-8841",
+  "stages": ["Browse_Catalog", "Add_To_Cart", "UPI_Authorize", "Ship_Tracking"],
+  "status": "FULFILLED"
+}`
+  },
+  {
+    id: "u1-arch-framework",
+    unit: 1,
+    title: "E-Commerce Architecture & Industrial Framework",
+    subtitle: "Kalakota-Whinston 4-Layer Framework, Supporting Pillars & Classification",
+    years: "2023 ND 1(b) [8M], 2024 ND 1(c) [8M], 2025 ND 1(b) [8M]",
+    freq: 3,
+    marks: "8M",
+    def: `The <u class="kw">E-Commerce Architecture Framework</u> (Kalakota &amp; Whinston) is a layered blueprint organizing the hardware, network, messaging, and business-service infrastructure required to run online commerce. It rests on <u class="kw">four horizontal infrastructure layers</u> supported by <u class="kw">two vertical pillars</u>: Public Policy and Technical Standards.`,
+    diagramCaption: "Fig 1.2: Kalakota & Whinston E-Commerce Architecture Framework",
+    svg: `<svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="205" rx="12" fill="var(--svg-bg)"/>
+      <rect x="28" y="20" width="95" height="165" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="75" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Public</text>
+      <text x="75" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Policy &amp;</text>
+      <text x="75" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Privacy</text>
+
+      <rect x="138" y="20" width="484" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Layer 4: E-Commerce Applications (SCM, Banking, Retail)</text>
+
+      <rect x="138" y="63" width="484" height="34" rx="8" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.6"/>
+      <text x="380" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layer 3: Common Business Services (Security, Auth, E-Payment)</text>
+
+      <rect x="138" y="106" width="484" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="380" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Layer 2: Messaging &amp; Info Distribution (EDI, Email, HTTP, XML)</text>
+
+      <rect x="138" y="149" width="484" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="380" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layer 1: Network &amp; Multimedia Infrastructure (TCP/IP, Telecom, HTML)</text>
+
+      <rect x="637" y="20" width="95" height="165" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="684" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Technical</text>
+      <text x="684" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Standards</text>
+      <text x="684" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">&amp; Protocols</text>
+    </svg>`,
+    bullets: [
+      `<strong>Layer 1 — Network &amp; Multimedia Infrastructure:</strong> Telecom highways, LAN/WAN, fiber optics, TCP/IP, plus multimedia publishing tools (HTML5, JPEG, video).`,
+      `<strong>Layer 2 — Messaging &amp; Information Distribution:</strong> Transports formatted business data via EDI (Electronic Data Interchange), SMTP Email, HTTP, and REST/JSON APIs.`,
+      `<strong>Layer 3 — Common Business Services:</strong> Shared security, encryption (SSL/TLS), digital certificates, electronic catalogs, and payment gateways.`,
+      `<strong>Two Vertical Pillars:</strong> <strong>Public Policy</strong> (IT Act 2000, taxation, privacy) and <strong>Technical Standards</strong> (W3C, IEEE, IETF) ensure global interoperability.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Infrastructure Layers (Horizontal)", "Supporting Pillars (Vertical)"],
+    tableRows: [
+      ["1. Role", "Provide technical &amp; business building blocks", "Provide governance, law &amp; interoperability rules"],
+      ["2. Components", "Network, Multimedia, Messaging, Business Services", "Public Policy (Legal) &amp; Technical Standards"],
+      ["3. Examples", "Fiber links, HTTP, EDI, Payment Gateways", "IT Act 2000, GDPR, W3C HTML5, PCI-DSS"],
+      ["4. Ownership", "ISPs, Cloud providers &amp; E-Commerce firms", "Governments, Regulators &amp; Standards Bodies"],
+      ["5. Change Rate", "Rapid technological upgrades", "Evolve slowly via legislation &amp; consensus"],
+      ["6. Primary Goal", "High performance, uptime &amp; rich UX", "Trust, compliance &amp; cross-vendor compatibility"],
+      ["7. Failure Impact", "Site downtime or broken checkout flow", "Legal penalties or incompatible systems"],
+      ["8. Classification", "4 stacked technical/application tiers", "2 overarching regulatory &amp; protocol columns"]
+    ],
+    realWorld: `<strong>ONDC (Open Network for Digital Commerce)</strong> in India is a textbook industrial framework: open Beckn protocol standards (vertical pillar) connecting buyers, sellers, and logistics apps across horizontal layers.`,
+    codeLang: "text",
+    code: `E-Commerce Classification by Model:
+B2C (Amazon) | B2B (Alibaba/IndiaMART) | C2C (OLX/eBay) | C2B (Upwork/Shutterstock)`
+  },
+  {
+    id: "u1-org-apps",
+    unit: 1,
+    title: "Organizational Applications: Inter- & Intra-Organizational",
+    subtitle: "Supply Chain Integration, EDI, Extranets vs Internal Intranets",
+    years: "2023 ND 1(c) [8M], 2025 ND 1(c) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">Organizational E-Commerce Applications</u> automate workflows both across company boundaries and within a single enterprise. <u class="kw">Inter-Organizational E-Commerce (B2B)</u> links external suppliers, distributors, and partners via EDI/Extranets, whereas <u class="kw">Intra-Organizational E-Commerce</u> streamlines internal departments via corporate Intranets and ERP.`,
+    diagramCaption: "Fig 1.3: Intra-Organizational Intranet vs Inter-Organizational Extranet",
+    svg: `<svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="165" rx="12" fill="var(--svg-bg)"/>
+      <rect x="35" y="34" width="215" height="96" rx="12" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="142" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">External Suppliers</text>
+      <text x="142" y="86" text-anchor="middle" font-size="11" fill="var(--svg-text)">EDI / Vendor Portal</text>
+      <text x="142" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Just-In-Time Orders</text>
+
+      <line x1="250" y1="82" x2="290" y2="82" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="290" y="34" width="180" height="96" rx="12" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="380" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Core Enterprise</text>
+      <text x="380" y="86" text-anchor="middle" font-size="11" fill="var(--svg-text)">Intranet + ERP</text>
+      <text x="380" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">HR, Finance, Production</text>
+
+      <line x1="470" y1="82" x2="510" y2="82" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="510" y="34" width="215" height="96" rx="12" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="617" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">Distributors &amp; Banks</text>
+      <text x="617" y="86" text-anchor="middle" font-size="11" fill="var(--svg-text)">Extranet / EFT</text>
+      <text x="617" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Automated Invoicing</text>
+    </svg>`,
+    bullets: [
+      `<strong>Inter-Organizational (B2B):</strong> Automates Supply Chain Management (SCM), Just-In-Time (JIT) inventory, electronic purchase orders, and EFT settlement.`,
+      `<strong>Intra-Organizational (Internal):</strong> Connects sales, HR, finance, and manufacturing teams through internal portals, CRM, and ERP dashboards.`,
+      `<strong>Key Technologies:</strong> <strong>EDI (ANSI X12 / EDIFACT)</strong>, XML/JSON APIs, VPN-secured Extranets, and role-based corporate Intranets.`,
+      `<strong>Strategic Benefit:</strong> Eliminates paper bottlenecks, reduces inventory holding costs, and provides real-time enterprise visibility.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Inter-Organizational E-Commerce", "Intra-Organizational E-Commerce"],
+    tableRows: [
+      ["1. Scope", "Between two or more separate organizations", "Within different departments of one organization"],
+      ["2. Network Type", "Extranet, VAN, or B2B Cloud APIs", "Private Corporate Intranet behind firewall"],
+      ["3. Primary Users", "Suppliers, distributors, logistics &amp; banks", "Internal employees, managers &amp; HR"],
+      ["4. Core Focus", "Procurement, SCM, vendor invoicing (B2B)", "Internal collaboration, ERP, payroll &amp; training"],
+      ["5. Key Protocols", "EDI, AS2, RosettaNet, REST APIs", "Internal HTTP, LDAP/SSO, ERP modules"],
+      ["6. Security Boundary", "DMZ, partner VPNs &amp; mutual TLS", "Internal RBAC, Active Directory &amp; VLANs"],
+      ["7. Strategic Goal", "Faster supply chain &amp; lower procurement cost", "Higher employee productivity &amp; data sharing"],
+      ["8. Example", "Maruti Suzuki ordering parts from Bosch via EDI", "TCS employees using Ultimatix internal portal"]
+    ],
+    realWorld: `<strong>Walmart Retail Link</strong> is an iconic Inter-Organizational Extranet allowing suppliers like P&amp;G to view real-time store inventory and trigger automatic restocking.`,
+    codeLang: "xml",
+    code: `<!-- Simplified B2B Inter-Organizational Purchase Order (EDI/XML) -->
+<PurchaseOrder id="PO-9042">
+  <Buyer>AcmeCorp</Buyer><Supplier>ChipMakersLtd</Supplier>
+  <Item sku="SSD-1TB" qty="500" />
+</PurchaseOrder>`
+  },
+  {
+    id: "u1-c2b-sun-b2b",
+    unit: 1,
+    title: "C2B E-Commerce & B2B Solution (Sun Microsystems Case)",
+    subtitle: "Consumer-to-Business Reverse Pricing & Sun Microsystems B2B Architecture",
+    years: "2023 ND 1(d) [8M], 2024 ND 1(d) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">Consumer-to-Business (C2B)</u> is an e-commerce model where individual consumers create value, set prices, or offer services/data that businesses purchase. In contrast, a <u class="kw">B2B Solution (such as Sun Microsystems)</u> enables enterprise hardware/software vendors to automate multi-tier partner procurement, configuration, and support online.`,
+    diagramCaption: "Fig 1.4: C2B Reverse-Value Flow vs Sun Microsystems B2B Portal",
+    svg: `<svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="165" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="28" width="335" height="110" rx="12" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="197" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">C2B Model (Value Reversal)</text>
+      <text x="197" y="78" text-anchor="middle" font-size="11" fill="var(--svg-text)">Consumer Offers Skill / Bid / Content</text>
+      <text x="197" y="98" text-anchor="middle" font-size="11" fill="var(--svg-accent)">↓ Business Evaluates &amp; Pays ↓</text>
+      <text x="197" y="118" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Upwork, Shutterstock, Priceline</text>
+
+      <rect x="395" y="28" width="335" height="110" rx="12" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="562" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Sun Microsystems B2B Solution</text>
+      <text x="562" y="78" text-anchor="middle" font-size="11" fill="var(--svg-text)">SunStore / Partner Extranet (Java/J2EE)</text>
+      <text x="562" y="98" text-anchor="middle" font-size="11" fill="var(--svg-text)">Custom Server Config + EDI + ERP</text>
+      <text x="562" y="118" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Automated Quotes, SLA &amp; Supply Chain</text>
+    </svg>`,
+    bullets: [
+      `<strong>C2B Mechanism:</strong> Reverses traditional B2C—individuals post budgets (reverse auctions), freelance skills, stock photos, or affiliate traffic for companies to buy.`,
+      `<strong>Sun Microsystems B2B Scene:</strong> Sun sold complex SPARC servers and Solaris/Java enterprise stacks to global businesses and resellers.`,
+      `<strong>Sun B2B Solution Design:</strong> (1) <strong>Online Configurator</strong> to build custom server specs, (2) <strong>Partner Extranet</strong> for resellers, (3) <strong>EDI/XML Integration</strong> with component suppliers, and (4) <strong>Automated Billing &amp; Support Portal</strong>.`,
+      `<strong>Business Impact:</strong> Reduced quote-to-order cycle from weeks to minutes and eliminated manual configuration errors.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "C2B (Consumer-to-Business)", "B2B (Business-to-Business)"],
+    tableRows: [
+      ["1. Seller / Initiator", "Individual consumer or freelancer", "Enterprise manufacturer or wholesaler"],
+      ["2. Buyer", "Business organization or agency", "Another business, reseller, or OEM"],
+      ["3. Price Discovery", "Consumer names price or bids project fee", "Contracted volume pricing &amp; RFQ quotes"],
+      ["4. Order Volume", "Single service, photo, or micro-gig", "Bulk hardware, raw materials, or licenses"],
+      ["5. Payment Terms", "Instant escrow, PayPal, or bank transfer", "Net-30/60 credit terms, EFT &amp; Letters of Credit"],
+      ["6. Platform Tech", "Web marketplaces (Upwork, Fiverr)", "Extranets, EDI, ERP &amp; custom configurators"],
+      ["7. Relationship", "Short-term gig or campaign-based", "Long-term contractual supply chain"],
+      ["8. Example", "Photographer licensing photos to Adobe Stock", "Sun Microsystems supplying servers to banks"]
+    ],
+    realWorld: `<strong>Priceline</strong> popularized C2B travel bidding ("Name Your Own Price"), while <strong>Sun Microsystems' SunStore</strong> pioneered web-based B2B custom server ordering.`,
+    codeLang: "text",
+    code: `Sun B2B Flow: Reseller Login -> Custom SPARC Configurator -> Real-Time Quote -> EDI to Factory`
+  },
+
+  // ======================== UNIT II ========================
+  {
+    id: "u2-lan-wan-man-han",
+    unit: 2,
+    title: "Network Types (LAN, WAN, MAN, HAN) & LAN Backbone",
+    subtitle: "Geographic Network Classification & How LAN Affects E-Commerce Backbone",
+    years: "2023 ND 2(a)(c) [4M+8M], 2024 ND 2(a) [4M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `Computer networks are classified by geographic span into <u class="kw">HAN (Home)</u>, <u class="kw">LAN (Local)</u>, <u class="kw">MAN (Metropolitan)</u>, and <u class="kw">WAN (Wide Area Network)</u>. A high-speed <u class="kw">LAN architecture</u> forms the internal backbone of an e-commerce enterprise, interconnecting web servers, database clusters, and payment gateways with minimal latency.`,
+    diagramCaption: "Fig 2.1: Enterprise LAN Backbone Architecture for E-Commerce",
+    svg: `<svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="170" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="42" width="145" height="80" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="102" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">HAN / Customer</text>
+      <text x="102" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Home Wi-Fi / 5G</text>
+      <line x1="175" y1="82" x2="210" y2="82" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="210" y="42" width="145" height="80" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="282" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">WAN / MAN</text>
+      <text x="282" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">ISP Fiber Backbone</text>
+      <line x1="355" y1="82" x2="390" y2="82" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="390" y="42" width="160" height="80" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="470" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Firewall &amp; Switch</text>
+      <text x="470" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">10Gbps Core LAN</text>
+      <line x1="550" y1="82" x2="585" y2="82" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="585" y="42" width="145" height="80" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="657" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Server Cluster</text>
+      <text x="657" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Web + DB + Cache</text>
+    </svg>`,
+    bullets: [
+      `<strong>HAN (Home Area Network):</strong> Connects personal devices (laptops, smart TVs, phones) inside a home (~10–100m) via Wi-Fi/Bluetooth.`,
+      `<strong>LAN (Local Area Network):</strong> High-speed (1–100 Gbps) private network within an office or data center using Ethernet switches.`,
+      `<strong>MAN (Metropolitan Area Network):</strong> Spans a city (~5–50 km) linking branch offices or cable/fiber metro rings.`,
+      `<strong>WAN (Wide Area Network):</strong> Connects cities/countries over leased fiber, MPLS, and submarine cables (e.g., the Internet).`,
+      `<strong>How LAN Affects E-Commerce Backbone:</strong> Determines internal server-to-database latency, failover redundancy (VLANs/LACP), and security segmentation (DMZ vs internal DB subnet).`
+    ],
+    tableHeaders: ["Basis of Differentiation", "LAN (Local Area Network)", "WAN (Wide Area Network)"],
+    tableRows: [
+      ["1. Geographic Span", "Single building, campus, or data center (≤ 2 km)", "Cities, countries, or global continents"],
+      ["2. Ownership", "Privately owned by one organization", "Leased from telecom carriers / public ISPs"],
+      ["3. Data Rate", "Very high (1 Gbps – 100 Gbps)", "Lower &amp; variable (10 Mbps – 10 Gbps)"],
+      ["4. Propagation Delay", "Ultra-low latency (< 1 ms)", "Higher latency (20 ms – 200+ ms)"],
+      ["5. Error Rate", "Very low (controlled copper/fiber)", "Higher due to long-haul hops &amp; congestion"],
+      ["6. Core Hardware", "Ethernet Switches, NICs, Patch Panels", "Core Routers, MPLS, Optical Repeaters"],
+      ["7. Maintenance Cost", "Low internal IT maintenance", "High recurring telecom bandwidth fees"],
+      ["8. E-Commerce Role", "Connects internal Web, App &amp; DB servers", "Connects global shoppers to the data center"]
+    ],
+    realWorld: `During <strong>Amazon Prime Day</strong>, a redundant 100 Gbps <strong>data-center LAN</strong> ensures microservices and inventory databases sync in microseconds without dropping checkouts.`,
+    codeLang: "text",
+    code: `E-Commerce Data Center LAN Segmentation:
+VLAN 10 (DMZ Web Servers) -> Firewall -> VLAN 20 (App Tier) -> VLAN 30 (Encrypted DB)`
+  },
+  {
+    id: "u2-ethernet-8023",
+    unit: 2,
+    title: "Ethernet (IEEE 802.3) LAN & Frame Format",
+    subtitle: "CSMA/CD Operation, Switched Full-Duplex & 802.3 Frame Fields",
+    years: "2024 ND 2(c) [8M], 2025 ND 2(c) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">Ethernet (IEEE 802.3)</u> is the dominant wired LAN standard operating at the Physical and Data Link layers. It encapsulates network packets into structured <u class="kw">Ethernet Frames</u> addressed by 48-bit <u class="kw">MAC addresses</u> and uses CSMA/CD (historically) or switched full-duplex links for collision-free delivery.`,
+    diagramCaption: "Fig 2.2: IEEE 802.3 Ethernet Frame Format (Byte Lengths)",
+    svg: `<svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="150" rx="12" fill="var(--svg-bg)"/>
+      <rect x="25" y="42" width="90" height="66" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="70" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Preamble+SFD</text>
+      <text x="70" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">7 + 1 Bytes</text>
+
+      <rect x="120" y="42" width="100" height="66" rx="6" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="170" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Dest MAC</text>
+      <text x="170" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">6 Bytes</text>
+
+      <rect x="225" y="42" width="100" height="66" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="275" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Src MAC</text>
+      <text x="275" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">6 Bytes</text>
+
+      <rect x="330" y="42" width="85" height="66" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="372" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-text)">Len / Type</text>
+      <text x="372" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">2 Bytes</text>
+
+      <rect x="420" y="42" width="210" height="66" rx="6" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="525" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">Payload / Data (IP Packet)</text>
+      <text x="525" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">46 – 1500 Bytes</text>
+
+      <rect x="635" y="42" width="100" height="66" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="685" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-border)">FCS (CRC-32)</text>
+      <text x="685" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">4 Bytes</text>
+    </svg>`,
+    bullets: [
+      `<strong>Preamble (7B) &amp; SFD (1B):</strong> Synchronizes receiver clock and marks the exact start of the frame (<code>10101011</code>).`,
+      `<strong>Destination &amp; Source MAC (6B each):</strong> Hardware NIC addresses identifying sender and next-hop receiver.`,
+      `<strong>Length / EtherType (2B):</strong> Indicates payload size (802.3) or upper-layer protocol (<code>0x0800</code> for IPv4).`,
+      `<strong>Data (46–1500B) &amp; FCS (4B):</strong> Carries encapsulated IP packet; CRC-32 Frame Check Sequence detects bit errors.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Classic Shared Ethernet (Hub)", "Modern Switched Ethernet (Switch)"],
+    tableRows: [
+      ["1. Topology", "Shared bus / passive hub", "Star topology with dedicated switch ports"],
+      ["2. Duplex Mode", "Half-duplex (one talks at a time)", "Full-duplex (simultaneous send &amp; receive)"],
+      ["3. Collision Domain", "Single shared collision domain", "Each port is its own collision domain"],
+      ["4. Access Method", "CSMA/CD (Carrier Sense Multiple Access)", "Zero collisions; CSMA/CD disabled"],
+      ["5. Bandwidth", "10 Mbps shared among all hosts", "Dedicated 1 / 10 / 100 Gbps per port"],
+      ["6. Security", "Any NIC in promiscuous mode sniffs all", "Switch forwards frames only to target MAC"],
+      ["7. Scalability", "Degrades rapidly under heavy load", "Scales cleanly with VLANs &amp; QoS"],
+      ["8. E-Commerce Use", "Obsolete legacy office setups", "Standard for cloud &amp; payment data centers"]
+    ],
+    realWorld: `Every checkout server in an e-commerce data center connects via <strong>Gigabit/10GbE IEEE 802.3</strong> switches using 1500-byte MTU frames.`,
+    codeLang: "text",
+    code: `Minimum Frame = 6+6+2+46+4 = 64 Bytes | Maximum Frame = 1518 Bytes (excluding Preamble)`
+  },
+  {
+    id: "u2-tcpip-osi",
+    unit: 2,
+    title: "TCP/IP Reference Model, Network Layer & OSI Comparison",
+    subtitle: "4-Layer TCP/IP Model (IndiaTimes Case), Network Layer & 8-Point OSI Diff",
+    years: "2023 ND 2(d) [8M], 2024 ND 2(b) [8M], 2025 ND 2(a)(d) [4M+8M]",
+    freq: 3,
+    marks: "4M / 8M",
+    def: `The <u class="kw">TCP/IP Reference Model</u> is a 4-layer practical internetworking architecture (Application, Transport, Internet/Network, Network Access) that powers the modern Internet. Its <u class="kw">Network (Internet) Layer</u> handles logical IP addressing, packet routing, and fragmentation across heterogeneous networks.`,
+    diagramCaption: "Fig 2.3: TCP/IP 4-Layer Model Applied to an E-Commerce Portal (IndiaTimes)",
+    svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="190" rx="12" fill="var(--svg-bg)"/>
+      <rect x="40" y="20" width="680" height="34" rx="8" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">4. Application Layer — HTTP/HTTPS, DNS, SMTP (IndiaTimes Web UI &amp; Cart)</text>
+
+      <rect x="40" y="62" width="680" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="380" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">3. Transport Layer — TCP (Reliable Order/Payment) &amp; UDP (Fast DNS/Media)</text>
+
+      <rect x="40" y="104" width="680" height="34" rx="8" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="380" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2. Internet (Network) Layer — IPv4/IPv6 Routing, ICMP, ARP (Global Delivery)</text>
+
+      <rect x="40" y="146" width="680" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="380" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">1. Network Access (Link) Layer — IEEE 802.3 Ethernet, Wi-Fi, Fiber NIC</text>
+    </svg>`,
+    bullets: [
+      `<strong>Application Layer:</strong> Hosts user-facing protocols (HTTPS for shopping, DNS for resolving <code>indiatimes.com</code>, SMTP for receipts).`,
+      `<strong>Transport Layer:</strong> TCP guarantees ordered, error-free delivery via 3-way handshake; UDP provides low-latency datagrams.`,
+      `<strong>Network (Internet) Layer Functions (4M):</strong> Logical IP addressing, best-path routing (OSPF/BGP), packet forwarding, and MTU fragmentation.`,
+      `<strong>Network Access Layer:</strong> Converts IP packets into physical electrical/optical signals and MAC frames.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "TCP/IP Reference Model", "OSI Reference Model"],
+    tableRows: [
+      ["1. Number of Layers", "4 Layers (Link, Internet, Transport, App)", "7 Layers (Physical to Application)"],
+      ["2. Origin", "Built from working ARPANET protocols", "Designed as a theoretical ISO standard"],
+      ["3. Session &amp; Presentation", "Merged into the Application layer", "Explicitly separated (Layers 5 &amp; 6)"],
+      ["4. Data Link &amp; Physical", "Combined into Network Access layer", "Separated into Layer 1 &amp; Layer 2"],
+      ["5. Protocol Coupling", "Protocol-dependent (TCP &amp; IP)", "Protocol-independent generic model"],
+      ["6. Network Layer Service", "Connectionless only (IP)", "Both connectionless &amp; connection-oriented"],
+      ["7. Transport Layer", "TCP (reliable) &amp; UDP (connectionless)", "Connection-oriented only in spec"],
+      ["8. Real-World Adoption", "Universal backbone of the Internet", "Used primarily for teaching &amp; troubleshooting"]
+    ],
+    realWorld: `When a user visits <strong>IndiaTimes</strong>, DNS (App) resolves the IP, TCP (Transport) opens a reliable session, IP (Internet) routes packets across ISPs, and Ethernet/4G (Link) delivers them.`,
+    codeLang: "text",
+    code: `TCP 3-Way Handshake (Reliable E-Commerce Session):
+Client --[SYN]--> Server --[SYN-ACK]--> Client --[ACK]--> HTTPS Data Transfer`
+  },
+  {
+    id: "u2-dns",
+    unit: 2,
+    title: "Domain Name Server (DNS): Working & Advantages",
+    subtitle: "Hierarchical Name Resolution, Root/TLD/Authoritative Servers & Benefits",
+    years: "2023 ND 2(b) [8M], 2024 ND 2(d) [8M], 2025 ND 2(b) [8M]",
+    freq: 3,
+    marks: "8M",
+    def: `The <u class="kw">Domain Name System (DNS)</u> is a distributed, hierarchical naming database that translates human-friendly domain names (like <code>www.amazon.in</code>) into machine-routable <u class="kw">IP addresses</u>. It eliminates the need for users to memorize numeric IPs and enables scalable load balancing and failover.`,
+    diagramCaption: "Fig 2.4: Recursive & Iterative DNS Resolution Workflow",
+    svg: `<svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="165" rx="12" fill="var(--svg-bg)"/>
+      <rect x="28" y="42" width="145" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="100" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Browser</text>
+      <text x="100" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">amazon.in?</text>
+      <line x1="173" y1="80" x2="205" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="205" y="42" width="155" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="282" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">ISP Resolver</text>
+      <text x="282" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Checks Cache</text>
+      <line x1="360" y1="80" x2="392" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="392" y="42" width="155" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="469" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Root &amp; .in TLD</text>
+      <text x="469" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Refers NS Record</text>
+      <line x1="547" y1="80" x2="579" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="579" y="42" width="153" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="655" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Authoritative NS</text>
+      <text x="655" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Returns IP (A Record)</text>
+    </svg>`,
+    bullets: [
+      `<strong>Step-by-Step Resolution:</strong> Browser checks OS cache → queries ISP Recursive Resolver → queries Root Server (<code>.</code>) → queries TLD Server (<code>.com/.in</code>) → queries Authoritative Nameserver → returns IP.`,
+      `<strong>Key DNS Records:</strong> <code>A/AAAA</code> (IPv4/IPv6), <code>CNAME</code> (alias), <code>MX</code> (mail server), and <code>TXT</code> (SPF/DMARC).`,
+      `<strong>Advantages:</strong> Human memorability, seamless server IP migration without breaking bookmarks, CDN geo-routing, and TTL caching.`,
+      `<strong>Security (DNSSEC):</strong> Cryptographically signs DNS responses to prevent cache poisoning.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Recursive DNS Query", "Iterative DNS Query"],
+    tableRows: [
+      ["1. Who Resolves", "Resolver does all the work for the client", "Server returns best referral; client asks next"],
+      ["2. Client Burden", "Minimal (client sends 1 query, gets final IP)", "Higher (requester chases referrals)"],
+      ["3. Typical Path", "Browser → ISP Recursive Resolver", "ISP Resolver → Root → TLD → Authoritative"],
+      ["4. Response Type", "Final IP address or NXDOMAIN error", "Referral to next nameserver or final IP"],
+      ["5. Caching Role", "Heavily caches final answer by TTL", "Authoritative servers hold master zone data"],
+      ["6. Latency Impact", "Instant if cached at ISP", "Multiple round-trips on cache miss"],
+      ["7. Port &amp; Protocol", "UDP/53 (TCP/53 for large payloads)", "UDP/53 between DNS servers"],
+      ["8. Security Risk", "Vulnerable to cache poisoning if unauthenticated", "Protected via DNSSEC chain of trust"]
+    ],
+    realWorld: `Global e-commerce sites use <strong>Geo-DNS</strong> so a shopper in Raipur resolves <code>shop.example.com</code> to a Mumbai edge server while a US shopper resolves to Virginia.`,
+    codeLang: "bash",
+    code: `# Trace full DNS hierarchy from Root -> TLD -> Authoritative
+dig +trace www.irctc.co.in`
+  },
+
+  // ======================== UNIT III ========================
+  {
+    id: "u3-eps-traditional",
+    unit: 3,
+    title: "Electronic Payment Systems (EPS): Needs, Components & Comparison",
+    subtitle: "EPS Architecture, Advantages & Traditional vs Electronic Payment",
+    years: "2024 ND 3(b)(d) [8M+8M], 2025 ND 3(a) [4M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `An <u class="kw">Electronic Payment System (EPS)</u> is a digital financial infrastructure that facilitates paperless monetary transfers between buyers and merchants over the Internet. Its core components include the <u class="kw">Customer, Merchant, Payment Gateway, Acquiring Bank, Issuing Bank, and Card/UPI Network</u>.`,
+    diagramCaption: "Fig 3.1: Core Components & Flow of an Electronic Payment System (EPS)",
+    svg: `<svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="165" rx="12" fill="var(--svg-bg)"/>
+      <rect x="28" y="42" width="135" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="95" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Customer</text>
+      <text x="95" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Card / UPI App</text>
+      <line x1="163" y1="80" x2="190" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="190" y="42" width="140" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="260" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Merchant</text>
+      <text x="260" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Checkout Page</text>
+      <line x1="330" y1="80" x2="357" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="357" y="42" width="165" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="439" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Payment Gateway</text>
+      <text x="439" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">TLS + Fraud Check</text>
+      <line x1="522" y1="80" x2="549" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="549" y="42" width="183" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="640" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Issuing &amp; Acquiring Banks</text>
+      <text x="640" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Authorize &amp; Settle Funds</text>
+    </svg>`,
+    bullets: [
+      `<strong>Needs for EPS:</strong> Instant settlement for online goods, global currency conversion, elimination of cash-handling risk, and automated accounting.`,
+      `<strong>Core Components:</strong> Buyer, Merchant Storefront, Payment Gateway (Razorpay/PayU), Payment Processor, Issuing Bank (buyer's), and Acquiring Bank (merchant's).`,
+      `<strong>Key Advantages:</strong> 24×7 availability, lower transaction cost, speed, audit trail transparency, and contactless convenience.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Traditional Payment System", "Electronic Payment System (EPS)"],
+    tableRows: [
+      ["1. Medium", "Physical cash, paper cheques &amp; demand drafts", "Digital signals over encrypted networks"],
+      ["2. Speed", "Slow (days for cheque clearing)", "Instant authorization (1–3 seconds)"],
+      ["3. Geographic Reach", "Requires physical presence or local mail", "Global &amp; borderless 24×7 operation"],
+      ["4. Transaction Cost", "High paper, transport &amp; teller overhead", "Low per-transaction gateway fee"],
+      ["5. Audit &amp; Tracking", "Manual ledgers; prone to human error", "Automated digital receipts &amp; tax logs"],
+      ["6. Security Mechanism", "Physical signatures, watermarks &amp; safes", "TLS encryption, OTP, 2FA &amp; tokenization"],
+      ["7. Cash-Handling Risk", "High risk of physical theft or counterfeit", "Zero physical cash handling"],
+      ["8. Scalability", "Limited by bank branch hours", "Handles millions of concurrent checkouts"]
+    ],
+    realWorld: `Indian e-commerce platforms integrate gateways like <strong>Razorpay</strong> or <strong>BillDesk</strong> to unify UPI, net banking, and cards in one checkout modal.`,
+    codeLang: "json",
+    code: `{ "txn_id": "pay_99421", "method": "UPI", "amount_inr": 1499, "status": "AUTHORIZED" }`
+  },
+  {
+    id: "u3-types-irctc",
+    unit: 3,
+    title: "Types of E-Payment Systems & IRCTC Case Study",
+    subtitle: "Cards, UPI, Net Banking, E-Wallets, Smart Cards & IRCTC Payment Gateway",
+    years: "2023 ND 3(a) [4M], 2025 ND 3(d) [8M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `<u class="kw">Electronic Payment Types</u> span Credit/Debit Cards, Net Banking (NEFT/IMPS), <u class="kw">UPI (Unified Payments Interface)</u>, Mobile Wallets, and Smart Cards. <u class="kw">IRCTC (Indian Railway Catering and Tourism Corporation)</u> adopts a multi-channel <u class="kw">iPay Aggregator Gateway</u> supporting UPI, BHIM, RuPay/Visa/MasterCard, Net Banking, and IRCTC eWallet.`,
+    diagramCaption: "Fig 3.2: IRCTC Multi-Channel E-Payment Aggregator Architecture",
+    svg: `<svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="165" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="42" width="160" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="110" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Passenger</text>
+      <text x="110" y="94" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Books Ticket</text>
+      <line x1="190" y1="80" x2="230" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="230" y="42" width="190" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="325" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">IRCTC iPay Gateway</text>
+      <text x="325" y="92" text-anchor="middle" font-size="10" fill="var(--svg-muted)">PCI-DSS + 3D Secure</text>
+      <line x1="420" y1="80" x2="460" y2="80" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="460" y="22" width="270" height="120" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="595" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Supported Payment Rails</text>
+      <text x="595" y="70" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• UPI / BHIM (Instant Zero-MDR)</text>
+      <text x="595" y="90" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• Credit / Debit Cards &amp; Net Banking</text>
+      <text x="595" y="110" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">• IRCTC eWallet &amp; Pay-Later</text>
+      <text x="595" y="128" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Automated Instant Refund on Failure</text>
+    </svg>`,
+    bullets: [
+      `<strong>Credit &amp; Debit Cards:</strong> Post-paid credit line vs real-time bank debit; secured by CVV and RBI-mandated 2FA OTP.`,
+      `<strong>UPI &amp; Net Banking:</strong> Real-time bank-to-bank settlement via NPCI using Virtual Payment Addresses (VPA).`,
+      `<strong>E-Wallets &amp; Smart Cards:</strong> Prepaid stored-value accounts (Paytm, IRCTC eWallet) and chip-embedded EMV/Metro cards.`,
+      `<strong>IRCTC iPay Advantage:</strong> Direct bank/NPCI integration cuts Tatkal checkout latency and automates refunds.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Credit / Debit Cards", "UPI &amp; Mobile Wallets"],
+    tableRows: [
+      ["1. Credential Shared", "16-digit card number, expiry &amp; CVV", "VPA (user@bank) or QR scan; no card details"],
+      ["2. Settlement Speed", "T+1 to T+2 merchant settlement", "Real-time instant bank-to-bank settlement"],
+      ["3. Transaction Cost", "1%–2% Merchant Discount Rate (MDR)", "Zero MDR on UPI; low/zero wallet fee"],
+      ["4. Offline / Low-Net", "EMV chip works on POS terminals", "UPI Lite / *99# USSD works without internet"],
+      ["5. Credit Facility", "Credit cards offer 30–45 day interest-free credit", "Direct bank debit or prepaid wallet balance"],
+      ["6. Authentication", "PIN + 3D Secure OTP", "Device binding + 4/6-digit UPI PIN"],
+      ["7. Refund Speed", "3–7 business days", "Instant to 24 hours"],
+      ["8. IRCTC Tatkal Fit", "Slower due to card/OTP redirects", "Fastest via IRCTC eWallet &amp; UPI Autopay"]
+    ],
+    realWorld: `During peak <strong>10:00 AM Tatkal</strong> booking on <strong>IRCTC</strong>, passengers use <strong>IRCTC eWallet</strong> or <strong>UPI</strong> to finish payment in under 5 seconds.`,
+    codeLang: "text",
+    code: `IRCTC Payment Modes: iPay (Cards/UPI) | Net Banking | IRCTC eWallet | RuPay Prepaid`
+  },
+  {
+    id: "u3-digital-token",
+    unit: 3,
+    title: "Digital Token-Based Electronic Payment System",
+    subtitle: "E-Cash, Blind Signatures, Micropayments & Double-Spending Prevention",
+    years: "2024 ND 3(a) [4M], 2025 ND 3(b) [8M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `A <u class="kw">Digital Token-Based E-Payment System</u> (such as DigiCash / e-Cash) uses cryptographically signed <u class="kw">electronic tokens</u> issued by a bank as digital equivalents of physical currency coins. Using <u class="kw">Blind Signatures</u>, it preserves buyer privacy while preventing <u class="kw">double-spending</u> via unique serial verification.`,
+    diagramCaption: "Fig 3.3: Digital Token (E-Cash) Minting, Spending & Double-Spend Check",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="40" width="160" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="110" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">1. Mint Token</text>
+      <text x="110" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Bank Signs Serial #</text>
+      <line x1="190" y1="78" x2="220" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="220" y="40" width="160" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="300" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2. Spend Token</text>
+      <text x="300" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Buyer → Merchant</text>
+      <line x1="380" y1="78" x2="410" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="410" y="40" width="165" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="492" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">3. Verify Serial</text>
+      <text x="492" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Check Spent Ledger</text>
+      <line x1="575" y1="78" x2="605" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="605" y="40" width="125" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="667" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">4. Credit</text>
+      <text x="667" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Merchant Account</text>
+    </svg>`,
+    bullets: [
+      `<strong>3 Categories of Tokens:</strong> (1) <strong>Cash / E-Cash</strong> (prepaid), (2) <strong>Debit / E-Cheque</strong> (authorized transfer), and (3) <strong>Credit Tokens</strong>.`,
+      `<strong>Blind Signature Privacy:</strong> Bank signs the token's serial number without seeing it, so it cannot link a purchase back to the buyer.`,
+      `<strong>Double-Spending Prevention:</strong> Merchant submits the token to the issuing bank in real time; if the serial number is already in the spent database, it is rejected.`,
+      `<strong>Modern Evolution:</strong> India's <strong>e-Rupee (CBDC)</strong> uses RBI-signed digital tokens in mobile wallets.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Digital Token (E-Cash / CBDC)", "Account-Based (Credit Card / NEFT)"],
+    tableRows: [
+      ["1. Value Representation", "Cryptographically signed digital coin/token", "Balance entry in a bank ledger"],
+      ["2. Buyer Anonymity", "High (via blind signatures)", "Low (every txn tied to bank identity)"],
+      ["3. Settlement Model", "Token transfer settles value directly", "Requires bank clearing &amp; settlement"],
+      ["4. Micropayments", "Ideal for ₹1–₹10 digital content", "Uneconomical due to gateway fees"],
+      ["5. Primary Risk", "Double-spending of copied token bytes", "Identity theft &amp; unauthorized card use"],
+      ["6. Verification Check", "Bank checks token serial against spent list", "Bank checks account balance &amp; credit limit"],
+      ["7. Offline Support", "Possible with hardware-backed CBDC wallets", "Requires online network authorization"],
+      ["8. Example", "RBI Digital Rupee (e₹), DigiCash", "Visa/MasterCard, NEFT, RTGS"]
+    ],
+    realWorld: `RBI's <strong>Digital Rupee (e₹)</strong> pilot issues sovereign digital tokens in denominations (₹10, ₹50, ₹500) that users spend peer-to-peer or at merchants.`,
+    codeLang: "json",
+    code: `{ "token_serial": "CBDC-99201-INR", "denomination": 500, "bank_sig": "0x9f3a...e12c", "spent": false }`
+  },
+  {
+    id: "u3-credit-card",
+    unit: 3,
+    title: "Online Credit Card System: Procedure, Fraud & Pros/Cons",
+    subtitle: "Authorization & Settlement Workflow, Card Fraud Prevention & Evaluation",
+    years: "2023 ND 3(b) [8M], 2024 ND 3(c) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `An <u class="kw">Online Credit Card System</u> enables cardholders to purchase goods on credit via encrypted <u class="kw">Payment Gateways</u>, Card Networks (Visa/MasterCard/RuPay), and Issuing/Acquiring Banks. <u class="kw">Credit Card Fraud</u> involves unauthorized card use via skimming, phishing, or CNP theft, countered by <u class="kw">3D Secure 2.0, CVV, and Tokenization</u>.`,
+    diagramCaption: "Fig 3.4: 6-Step Online Credit Card Authorization & Settlement Procedure",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="25" y="40" width="155" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="102" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">1. Card Entry</text>
+      <text x="102" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">TLS + CVV + OTP</text>
+      <line x1="180" y1="78" x2="210" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="210" y="40" width="160" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="290" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">2. Gateway &amp; Acq</text>
+      <text x="290" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Routes to Card Net</text>
+      <line x1="370" y1="78" x2="400" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="400" y="40" width="160" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="480" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-border)">3. Issuer Approval</text>
+      <text x="480" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Limit &amp; Fraud Check</text>
+      <line x1="560" y1="78" x2="590" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="590" y="40" width="145" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="662" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-text)">4. Capture &amp; Settle</text>
+      <text x="662" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">T+1 Batch Transfer</text>
+    </svg>`,
+    bullets: [
+      `<strong>Online Procedure:</strong> Customer submits card → Merchant encrypts via TLS to Gateway → Acquirer routes via Visa/RuPay → Issuer verifies limit &amp; 3DS OTP → Returns Auth Code → Batch settlement.`,
+      `<strong>How to Overcome Card Fraud:</strong> Enforce <strong>RBI Card Tokenization</strong> (merchants store tokens, not raw PANs), 3D Secure 2FA OTP, AVS/CVV checks, and real-time AI velocity alerts.`,
+      `<strong>Pros of Credit Cards:</strong> Universal acceptance, 30–45 day interest-free float, chargeback protection, and reward points.`,
+      `<strong>Cons of Credit Cards:</strong> High APR interest on unpaid dues, 1.5%–2.5% MDR cost for merchants, and Card-Not-Present (CNP) fraud exposure.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Pros of Credit Cards", "Cons &amp; Fraud Risks"],
+    tableRows: [
+      ["1. Cash Flow", "Buy now, pay after 30–45 days interest-free", "High 36%–42% APR if minimum due is missed"],
+      ["2. Buyer Protection", "Chargeback mechanism reverses fraudulent charges", "Phishing &amp; Card-Not-Present (CNP) theft"],
+      ["3. Global Acceptance", "Works across international currencies &amp; sites", "Forex markup fees (2%–3.5%) on cross-border"],
+      ["4. Merchant Cost", "Increases average order value for stores", "2% MDR fee &amp; chargeback penalty risk"],
+      ["5. Security Tech", "EMV chip, CVV, 3DS OTP &amp; tokenization", "Card skimming &amp; dark-web BIN dumps"],
+      ["6. Credit Building", "Builds formal CIBIL credit history", "Overspending leads to debt traps"],
+      ["7. Speed", "One-click tokenized checkout", "OTP SMS delays during poor mobile signal"],
+      ["8. Dispute Handling", "Formal network arbitration for undelivered goods", "Friendly fraud (false chargebacks by buyers)"]
+    ],
+    realWorld: `Per <strong>RBI guidelines</strong>, Indian e-commerce sites like <strong>Flipkart &amp; Zomato</strong> cannot store raw 16-digit card numbers—they use <strong>Network Tokenization</strong> instead.`,
+    codeLang: "text",
+    code: `Raw PAN: 4111-XXXX-XXXX-1111  -->  Merchant Stores Token: tok_in_88f2a9c1`
+  },
+  {
+    id: "u3-eps-threats-firewall",
+    unit: 3,
+    title: "E-Payment Security Threats & Risks Without Firewall",
+    subtitle: "Payment Attack Vectors, Unfirewalled Exposure & Defense Remedies",
+    years: "2023 ND 3(c)(d) [8M+8M], 2025 ND 3(c) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">E-Payment Security Threats</u> target the confidentiality, integrity, and availability of financial transactions—including MITM sniffing, SQL injection, phishing, and DDoS. Operating an electronic payment system <u class="kw">without a Firewall</u> exposes internal payment databases directly to port scans, unauthorized lateral movement, and raw packet floods.`,
+    diagramCaption: "Fig 3.5: E-Payment Perimeter With Firewall & WAF vs Unprotected Exposure",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="28" y="40" width="155" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="105" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Internet Threats</text>
+      <text x="105" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">SQLi / DDoS / Sniff</text>
+      <line x1="183" y1="78" x2="215" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="215" y="40" width="175" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="302" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Firewall + WAF</text>
+      <text x="302" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Blocks Bad Ports/SQLi</text>
+      <line x1="390" y1="78" x2="422" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="422" y="40" width="150" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="497" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">DMZ Gateway</text>
+      <text x="497" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">TLS 1.3 + Tokenize</text>
+      <line x1="572" y1="78" x2="604" y2="78" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="604" y="40" width="128" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="668" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Vault DB</text>
+      <text x="668" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Isolated Subnet</text>
+    </svg>`,
+    bullets: [
+      `<strong>Risks Without Firewall:</strong> (1) Open database ports (3306/5432) exposed to brute force, (2) Unfiltered DDoS/SYN floods crashing checkout, (3) Lateral malware spread to settlement servers, and (4) PCI-DSS compliance failure.`,
+      `<strong>Major E-Payment Threats:</strong> Man-in-the-Middle (MITM) interception, Magecart JS skimming on checkout pages, replay attacks, and credential stuffing.`,
+      `<strong>Remedies &amp; Controls:</strong> Stateful Firewall + WAF, TLS 1.3 encryption, PCI-DSS segmentation, 2FA/3DS, and real-time SIEM anomaly alerts.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Without Firewall (Exposed EPS)", "With Firewall + Defense-in-Depth"],
+    tableRows: [
+      ["1. Port Exposure", "All internal DB &amp; admin ports reachable", "Only Port 443 (HTTPS) exposed to public"],
+      ["2. DDoS Resilience", "Server crashes under basic SYN/UDP floods", "Rate-limiting &amp; SYN cookies absorb floods"],
+      ["3. SQLi / XSS Risk", "Direct payload reach to backend database", "WAF inspects &amp; drops malicious HTTP payloads"],
+      ["4. Data Confidentiality", "High risk of unsegmented database dump", "DB isolated in private VLAN behind DMZ"],
+      ["5. Malware Movement", "Compromised web server infects vault", "Strict egress/ingress rules block lateral hops"],
+      ["6. Audit &amp; Forensics", "No perimeter drop logs for investigation", "Full firewall &amp; IDS logs streamed to SIEM"],
+      ["7. PCI-DSS Compliance", "Immediate audit failure &amp; heavy fines", "Meets Requirement 1 (Network Segmentation)"],
+      ["8. Customer Trust", "High breach risk &amp; reputational collapse", "Verified padlock + zero-trust checkout"]
+    ],
+    realWorld: `<strong>PCI-DSS Requirement 1</strong> mandates dual-layer firewalls separating the public web DMZ from the cardholder data environment (CDE).`,
+    codeLang: "bash",
+    code: `# Firewall Policy: Allow only HTTPS to DMZ, block direct DB access from Internet
+ufw allow 443/tcp && ufw deny 3306/tcp`
+  },
+
+  // ======================== UNIT IV ========================
+  {
+    id: "u4-http-ftp-email",
+    unit: 4,
+    title: "HTTP, FTP Protocols & Role of Email in E-Commerce",
+    subtitle: "Web Transport (HTTP), File Transfer (FTP) & Email Information Distribution",
+    years: "2023 ND 4(a)(d) [4M+8M], 2025 ND 4(a)(b-i) [4M+4M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `<u class="kw">HTTP (Hypertext Transfer Protocol)</u> is a stateless request-response protocol (Port 80/443) used to fetch web pages and API data. <u class="kw">FTP (File Transfer Protocol)</u> transfers bulk files between client and server (Ports 20/21). <u class="kw">Email (SMTP/IMAP)</u> distributes targeted promotional catalogs, order confirmations, and invoices at near-zero marginal cost.`,
+    diagramCaption: "Fig 4.1: HTTP Request-Response, FTP Dual-Channel & SMTP Email Flow",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="34" width="215" height="92" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="137" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">HTTP / HTTPS</text>
+      <text x="137" y="86" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">GET / POST • Port 80/443</text>
+      <text x="137" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Stateless Web Pages &amp; APIs</text>
+
+      <rect x="272" y="34" width="215" height="92" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="379" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">FTP / SFTP</text>
+      <text x="379" y="86" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Control (21) + Data (20)</text>
+      <text x="379" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Bulk Site &amp; Catalog Uploads</text>
+
+      <rect x="515" y="34" width="215" height="92" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="622" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">Email (SMTP / IMAP)</text>
+      <text x="622" y="86" text-anchor="middle" font-size="10.5" fill="var(--svg-text)">Push Notifications &amp; Bills</text>
+      <text x="622" y="106" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Targeted Customer Retention</text>
+    </svg>`,
+    bullets: [
+      `<strong>HTTP Mechanics:</strong> Client sends <code>GET/POST</code> request; server returns status code (<code>200 OK</code>, <code>404</code>) and HTML/JSON body.`,
+      `<strong>FTP Mechanics:</strong> Stateful session using Port 21 for commands and Port 20 for file transfer; replaced by SFTP/FTPS for encryption.`,
+      `<strong>Role of Email in Info Distribution:</strong> Automated transactional receipts, abandoned-cart reminders, personalized newsletters, and B2B price lists.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "HTTP (Hypertext Transfer Protocol)", "FTP (File Transfer Protocol)"],
+    tableRows: [
+      ["1. Primary Purpose", "Transferring hypertext web pages &amp; API data", "Uploading/downloading bulk files &amp; assets"],
+      ["2. Default Ports", "Port 80 (HTTP) / Port 443 (HTTPS)", "Port 21 (Control) &amp; Port 20 (Data)"],
+      ["3. Connection State", "Stateless (relies on cookies/tokens)", "Stateful (maintains login &amp; directory state)"],
+      ["4. TCP Connections", "Single connection (pipelined/multiplexed)", "Two separate connections (Control + Data)"],
+      ["5. Data Overhead", "Includes HTTP headers &amp; MIME metadata", "Minimal framing; optimized for large files"],
+      ["6. Security Variant", "HTTPS (TLS encryption)", "SFTP (SSH) or FTPS (TLS)"],
+      ["7. Browser Support", "Native to every web browser", "Dropped from modern browsers; uses CLI/GUI"],
+      ["8. E-Commerce Use", "Storefront browsing &amp; checkout APIs", "Uploading bulk CSV catalogs &amp; web builds"]
+    ],
+    realWorld: `<strong>Amazon SES</strong> sends millions of order-confirmation emails via SMTP while storefronts serve product pages over <strong>HTTPS</strong>.`,
+    codeLang: "http",
+    code: `GET /products/laptop-14 HTTP/1.1
+Host: shop.example.in
+Accept: text/html, application/json`
+  },
+  {
+    id: "u4-browser-html",
+    unit: 4,
+    title: "Web Browser Architecture & HTML Elements for Websites",
+    subtitle: "Rendering Engine, JS Runtime & Essential Semantic HTML5 Structure",
+    years: "2024 ND 4(a)(b) [4M+8M], 2025 ND 4(b-ii) [4M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `A <u class="kw">Web Browser</u> is a client-side software application (Chrome, Firefox, Safari) that fetches web resources via HTTP/HTTPS and renders HTML, CSS, and JavaScript into interactive pages. <u class="kw">HTML (HyperText Markup Language)</u> provides the semantic structural tags (<code>&lt;header&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;table&gt;</code>) required to build an e-commerce website.`,
+    diagramCaption: "Fig 4.2: Web Browser Rendering Pipeline & HTML5 Document Structure",
+    svg: `<svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="155" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="40" width="155" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="107" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Network Layer</text>
+      <text x="107" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Fetches HTML/CSS</text>
+      <line x1="185" y1="77" x2="215" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="215" y="40" width="165" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="297" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">HTML → DOM Tree</text>
+      <text x="297" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">CSS → CSSOM</text>
+      <line x1="380" y1="77" x2="410" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="410" y="40" width="160" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="490" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">JS Engine (V8)</text>
+      <text x="490" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Cart Interactivity</text>
+      <line x1="570" y1="77" x2="600" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="600" y="40" width="130" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="665" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layout &amp; Paint</text>
+      <text x="665" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Pixels on Screen</text>
+    </svg>`,
+    bullets: [
+      `<strong>Browser Components:</strong> User Interface (address bar), Browser Engine, Rendering Engine (Blink/Gecko), Networking, and JS Interpreter.`,
+      `<strong>Document Skeleton:</strong> <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;head&gt;</code> (title/meta/CSS), and <code>&lt;body&gt;</code>.`,
+      `<strong>E-Commerce HTML Elements:</strong> <code>&lt;nav&gt;</code> for categories, <code>&lt;img&gt;</code> for product photos, <code>&lt;table&gt;</code> for specs, and <code>&lt;form&gt;</code> / <code>&lt;input&gt;</code> for checkout.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "HTML Structural Elements", "Web Browser Engine"],
+    tableRows: [
+      ["1. Nature", "Declarative markup language defining content", "Executable client software rendering content"],
+      ["2. Role", "Describes headings, links, forms &amp; tables", "Parses HTML/CSS into visual pixels"],
+      ["3. Execution", "Static text file served from web server", "Runs locally on user's CPU/GPU"],
+      ["4. State &amp; Logic", "No loops or conditional logic", "Executes JavaScript &amp; manages cookies/DOM"],
+      ["5. Networking", "Contains URLs via &lt;a&gt; and &lt;img&gt;", "Opens TCP/TLS sockets to fetch URLs"],
+      ["6. Security Role", "Defines form inputs &amp; CSP meta hints", "Enforces Same-Origin Policy &amp; sandboxing"],
+      ["7. Standards Body", "W3C &amp; WHATWG HTML Living Standard", "Blink (Chrome), Gecko (Firefox), WebKit"],
+      ["8. Example", "&lt;form action='/checkout' method='POST'&gt;", "Google Chrome rendering the checkout form"]
+    ],
+    realWorld: `Every online store uses semantic HTML5 <code>&lt;form&gt;</code> and <code>&lt;button&gt;</code> tags so screen readers, mobile browsers, and autofill tools work seamlessly.`,
+    codeLang: "html",
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head><title>Mini Shop</title></head>
+<body>
+  <header><h1>TechStore</h1></header>
+  <main>
+    <article><h2>Laptop Bag</h2><p>₹1,299</p></article>
+    <form action="/cart" method="POST">
+      <input type="number" name="qty" value="1" min="1" />
+      <button type="submit">Add to Cart</button>
+    </form>
+  </main>
+</body>
+</html>`
+  },
+  {
+    id: "u4-publishing-webserver",
+    unit: 4,
+    title: "Information Publishing & Web Server Working Principles",
+    subtitle: "Corporate Web Publishing Models & Apache/Nginx Request Lifecycle",
+    years: "2023 ND 4(b) [8M], 2024 ND 4(c) [8M], 2025 ND 4(d) [8M]",
+    freq: 3,
+    marks: "8M",
+    def: `<u class="kw">Information Publishing</u> in e-commerce is the structured creation, formatting, and online distribution of dynamic product catalogs, price lists, and corporate notices. A <u class="kw">Web Server</u> (Apache, Nginx) is server software that listens on Ports 80/443, resolves incoming HTTP requests, and returns static files or delegates dynamic scripts to an application engine.`,
+    diagramCaption: "Fig 4.3: Web Server Request-Handling & Dynamic Publishing Pipeline",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="40" width="150" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="105" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Client Browser</text>
+      <text x="105" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">HTTPS Request</text>
+      <line x1="180" y1="77" x2="215" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="215" y="40" width="175" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="302" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Web Server (Nginx)</text>
+      <text x="302" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Static vs Dynamic?</text>
+      <line x1="390" y1="77" x2="425" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="425" y="40" width="155" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="502" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">App / CMS</text>
+      <text x="502" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Builds HTML Page</text>
+      <line x1="580" y1="77" x2="615" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="615" y="40" width="115" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="672" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Database</text>
+      <text x="672" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Live Prices/Stock</text>
+    </svg>`,
+    bullets: [
+      `<strong>Information Publishing Goals:</strong> Consistent branding, real-time inventory accuracy, SEO discoverability, and multi-device formatting.`,
+      `<strong>Web Server Working Principle:</strong> (1) Listen on Port 80/443, (2) Parse HTTP headers &amp; URL, (3) Check permissions &amp; cache, (4) Serve static file OR proxy to PHP/Node/Python, (5) Write access log.`,
+      `<strong>Publishing Modes:</strong> Push Publishing (newsletters/RSS) vs Pull Publishing (user searches catalog on demand).`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Static Information Publishing", "Dynamic Web Server Publishing"],
+    tableRows: [
+      ["1. Content Generation", "Pre-written HTML files stored on disk", "Generated on-the-fly from a database"],
+      ["2. Personalization", "Identical page for every visitor", "Tailored prices, currency &amp; recommendations"],
+      ["3. Server CPU Load", "Very low (direct file send)", "Higher (DB queries + template rendering)"],
+      ["4. Speed / Caching", "Extremely fast; easily CDN cached", "Requires Redis/query optimization"],
+      ["5. Update Effort", "Manual HTML edits per price change", "Central CMS/ERP updates reflect everywhere"],
+      ["6. Interactivity", "Read-only brochures &amp; FAQs", "Live stock counts, search filters &amp; carts"],
+      ["7. Security Surface", "Minimal attack surface", "Must guard against SQLi &amp; XSS"],
+      ["8. E-Commerce Use", "Terms of Service &amp; About Us pages", "Amazon product listings &amp; live cart"]
+    ],
+    realWorld: `<strong>Myntra</strong> publishes product images via static CDN edge servers while its dynamic <strong>Nginx + App Servers</strong> fetch live size availability from inventory databases.`,
+    codeLang: "nginx",
+    code: `server {
+  listen 443 ssl;
+  server_name shop.example.in;
+  location /static/ { root /var/www/assets; }
+  location /api/    { proxy_pass http://127.0.0.1:8000; }
+}`
+  },
+  {
+    id: "u4-cgi-webservices",
+    unit: 4,
+    title: "Common Gateway Interface (CGI) & Web Services Implementation",
+    subtitle: "CGI Process Flow, SOAP/REST Web Services & Implementation Steps",
+    years: "2023 ND 2(c) [8M], 2024 ND 4(d) [8M], 2025 ND 4(c) [8M]",
+    freq: 3,
+    marks: "8M",
+    def: `<u class="kw">Common Gateway Interface (CGI)</u> is a standard protocol enabling a web server to execute external programs/scripts (Python, Perl, C) to generate dynamic HTML responses. <u class="kw">Web Services</u> (SOAP/REST) are standardized, platform-independent APIs over HTTP that allow heterogeneous e-commerce applications to exchange structured XML/JSON data.`,
+    diagramCaption: "Fig 4.4: Web Services (SOAP/REST) & CGI Execution Architecture",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="40" width="155" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="107" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Client App</text>
+      <text x="107" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Form / API Call</text>
+      <line x1="185" y1="77" x2="220" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="220" y="40" width="165" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="302" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">HTTP Server</text>
+      <text x="302" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Passes Env / JSON</text>
+      <line x1="385" y1="77" x2="420" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="420" y="40" width="165" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="502" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">CGI / Web Service</text>
+      <text x="502" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Business Logic</text>
+      <line x1="585" y1="77" x2="620" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="620" y="40" width="110" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="675" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Response</text>
+      <text x="675" y="90" text-anchor="middle" font-size="10" fill="var(--svg-muted)">HTML / XML / JSON</text>
+    </svg>`,
+    bullets: [
+      `<strong>How CGI Works:</strong> Web server receives request → spawns a new OS process for the CGI script → passes parameters via environment variables/<code>stdin</code> → returns script's <code>stdout</code> to browser.`,
+      `<strong>Web Services Implementation Steps (2024 4d):</strong> (1) Define service contract (WSDL/OpenAPI), (2) Implement business logic, (3) Expose HTTP endpoints, (4) Register/publish service, (5) Secure with TLS &amp; OAuth, (6) Test &amp; monitor.`,
+      `<strong>Why Web Services Replaced Raw CGI:</strong> CGI spawns a heavy process per request, whereas modern Web Services / FastCGI reuse persistent worker threads.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "CGI (Common Gateway Interface)", "Modern Web Services (REST / SOAP)"],
+    tableRows: [
+      ["1. Output Format", "Primarily dynamic HTML pages for browsers", "Machine-readable JSON or XML payloads"],
+      ["2. Process Model", "Spawns a new OS process per HTTP request", "Persistent multi-threaded worker pools"],
+      ["3. Scalability", "Poor under high concurrent traffic", "High; horizontally scalable microservices"],
+      ["4. Discovery", "No formal service contract", "OpenAPI/Swagger (REST) or WSDL/UDDI (SOAP)"],
+      ["5. Client Compatibility", "HTML browsers only", "Web, mobile apps, IoT &amp; B2B servers"],
+      ["6. State &amp; Caching", "Minimal built-in caching", "HTTP cache headers &amp; stateless tokens"],
+      ["7. Security", "Relies on OS file permissions", "OAuth 2.0, JWT, API Keys &amp; mutual TLS"],
+      ["8. E-Commerce Use", "Legacy 1990s contact/order forms", "Shipping tracking APIs (Delhivery, Razorpay)"]
+    ],
+    realWorld: `When Flipkart shows live courier tracking from <strong>Delhivery or BlueDart</strong>, it calls their <strong>REST Web Service API</strong> over HTTPS.`,
+    codeLang: "python",
+    code: `#!/usr/bin/env python3
+# Classic CGI Script returning dynamic HTML
+print("Content-Type: text/html\\n")
+print("<h1>Order Confirmed via CGI</h1>")`
+  },
+
+  // ======================== UNIT V ========================
+  {
+    id: "u5-mcommerce-pda",
+    unit: 5,
+    title: "M-Commerce Goals, PDA Role & Mobile Communication",
+    subtitle: "Ubiquity, Personalization, Localization & Mobile Enablers in E-Commerce",
+    years: "2023 ND 5(a)(c) [4M+8M], 2025 ND 5(a) [4M]",
+    freq: 2,
+    marks: "4M / 8M",
+    def: `<u class="kw">Mobile Commerce (M-Commerce)</u> is the buying and selling of goods and services through wireless handheld devices such as smartphones and <u class="kw">PDAs (Personal Digital Assistants)</u>. Its primary goals are <u class="kw">ubiquity (anytime/anywhere access), personalization, localization (GPS-based offers), and instant convenience</u>.`,
+    diagramCaption: "Fig 5.1: Role of Mobile Communication & PDAs in M-Commerce",
+    svg: `<svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="155" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="38" width="160" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="110" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Smartphone / PDA</text>
+      <text x="110" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">GPS + Biometric + App</text>
+      <line x1="190" y1="76" x2="225" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="225" y="38" width="165" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="307" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Wireless Link</text>
+      <text x="307" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">4G / 5G / Wi-Fi</text>
+      <line x1="390" y1="76" x2="425" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="425" y="38" width="165" height="76" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="507" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">M-Commerce Cloud</text>
+      <text x="507" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Push Alerts &amp; UPI</text>
+      <line x1="590" y1="76" x2="620" y2="76" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="620" y="38" width="110" height="76" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="675" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Instant Order</text>
+      <text x="675" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">10-Min Delivery</text>
+    </svg>`,
+    bullets: [
+      `<strong>Core Goals of M-Commerce:</strong> (1) Ubiquity, (2) Reachability, (3) Localization via GPS, (4) Personalization, and (5) Frictionless mobile payments.`,
+      `<strong>Role of PDA in E-Commerce:</strong> Early handhelds (Palm/BlackBerry) enabled mobile email, barcode scanning by warehouse/delivery staff, and field sales ordering—now evolved into modern smartphones.`,
+      `<strong>Role of Mobile Communication:</strong> Cellular networks (4G/5G) allow real-time OTP verification, push notifications, live rider tracking, and mobile banking anywhere.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Desktop E-Commerce", "Mobile Commerce (M-Commerce)"],
+    tableRows: [
+      ["1. Device Portability", "Stationary PC / laptop at home or office", "Pocket-sized smartphone / PDA carried everywhere"],
+      ["2. Connectivity", "Wired broadband or fixed Wi-Fi", "Cellular 4G/5G, public Wi-Fi &amp; NFC"],
+      ["3. Location Awareness", "Approximate IP-based city only", "Precise GPS &amp; geofenced local offers"],
+      ["4. Authentication", "Passwords &amp; SMS OTP", "Built-in biometrics (FaceID / Fingerprint)"],
+      ["5. Payment Ease", "Typing card numbers manually", "1-tap UPI intent, NFC tap-to-pay &amp; wallets"],
+      ["6. Screen &amp; Input", "Large monitor, mouse &amp; full keyboard", "Compact touch UI &amp; voice search"],
+      ["7. Engagement", "Email newsletters", "Instant push notifications &amp; deep links"],
+      ["8. Use Case", "Researching big-ticket electronics/B2B", "Blinkit 10-min groceries, Uber, UPI QR pay"]
+    ],
+    realWorld: `<strong>Blinkit &amp; Zepto</strong> exist purely because <strong>M-Commerce</strong> combines smartphone GPS localization with 1-tap UPI checkout for 10-minute delivery.`,
+    codeLang: "text",
+    code: `M-Commerce Value Pillars: Ubiquity + Localization (GPS) + Personalization + Biometric Pay`
+  },
+  {
+    id: "u5-mcommerce-framework",
+    unit: 5,
+    title: "Mobile Commerce & Mobile Computing Framework",
+    subtitle: "4-Layer Architecture: Devices, Middleware, Wireless Networks & Apps",
+    years: "2024 ND 5(b) [8M], 2025 ND 5(b) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `The <u class="kw">Mobile Commerce / Mobile Computing Framework</u> is a multi-tiered architecture that bridges resource-constrained mobile devices with enterprise backend servers over fluctuating wireless links. It comprises <u class="kw">Mobile Devices, Wireless Network Infrastructure, Mobile Middleware (WAP/APIs), and M-Commerce Applications</u>.`,
+    diagramCaption: "Fig 5.2: 4-Layer Mobile Computing & M-Commerce Framework",
+    svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="190" rx="12" fill="var(--svg-bg)"/>
+      <rect x="40" y="20" width="680" height="34" rx="8" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layer 4: M-Commerce Applications (Mobile Banking, Shopping, Ticketing, Location Ads)</text>
+      <rect x="40" y="62" width="680" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="380" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">Layer 3: Mobile Middleware &amp; Gateways (REST/GraphQL, Push Servers, WAP)</text>
+      <rect x="40" y="104" width="680" height="34" rx="8" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="380" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layer 2: Wireless Network Infrastructure (4G LTE, 5G NR, Wi-Fi, Bluetooth, NFC)</text>
+      <rect x="40" y="146" width="680" height="34" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="380" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">Layer 1: Mobile Client Hardware &amp; OS (Android/iOS, SIM/eSIM, Secure Enclave)</text>
+    </svg>`,
+    bullets: [
+      `<strong>Mobile Hardware &amp; OS:</strong> Smartphones/tablets with GPS, NFC chips, cameras (QR scanning), and hardware security enclaves.`,
+      `<strong>Wireless Network Layer:</strong> Handles handoffs across cell towers, Wi-Fi hotspots, and short-range NFC/Bluetooth links.`,
+      `<strong>Mobile Middleware:</strong> Compresses payloads, manages intermittent offline sync, and routes push notifications (FCM/APNs).`,
+      `<strong>M-Commerce Applications:</strong> Native apps &amp; PWAs for retail, UPI payments, cab booking, and mobile ticketing.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Mobile Middleware Layer", "Wireless Network Layer"],
+    tableRows: [
+      ["1. Core Function", "Adapts app data &amp; manages offline/push state", "Transmits radio bits across air interface"],
+      ["2. Key Technologies", "REST/JSON, GraphQL, FCM, legacy WAP", "4G LTE, 5G NR, IEEE 802.11 Wi-Fi"],
+      ["3. Optimization Focus", "Payload compression &amp; battery efficiency", "Spectrum efficiency, handover &amp; signal QoS"],
+      ["4. Protocol Level", "Application &amp; Session layer software", "Physical &amp; Data Link radio layers"],
+      ["5. Failure Handling", "Queues failed requests for retry on reconnect", "Reroutes via base-station handover"],
+      ["6. Security", "OAuth 2.0 tokens, API gateways &amp; pinning", "SIM authentication &amp; air-interface encryption"],
+      ["7. Ownership", "App developers &amp; cloud providers", "Telecom operators (Jio, Airtel) &amp; ISPs"],
+      ["8. Example", "Firebase Cloud Messaging delivering order alert", "Jio 5G tower carrying the packet to phone"]
+    ],
+    realWorld: `<strong>Swiggy's mobile framework</strong> uses lightweight JSON middleware so live delivery-partner map pins update smoothly even on congested 3G/4G connections.`,
+    codeLang: "text",
+    code: `M-Commerce Stack: Android/iOS App <-> 5G/Wi-Fi <-> API Gateway & Cache <-> Payment/Order DB`
+  },
+  {
+    id: "u5-wireless-switching",
+    unit: 5,
+    title: "Mobile Data Standards, Wireless Delivery & Switching Methods",
+    subtitle: "WAP/GPRS/LTE Standards, Cellular/Wi-Fi/Satellite & Circuit vs Packet Switching",
+    years: "2024 ND 5(a)(c) [4M+8M]",
+    freq: 1,
+    marks: "4M / 8M",
+    def: `<u class="kw">Mobile Data Internetworking Standards</u> (Mobile IP, GPRS, LTE, 5G) allow mobile devices to maintain seamless IP connectivity while roaming across wireless cells. <u class="kw">Wireless Delivery Technologies</u> (Cellular, Wi-Fi, Bluetooth, Satellite) transmit data using either <u class="kw">Circuit Switching</u> (dedicated path) or <u class="kw">Packet Switching</u> (shared dynamic packets).`,
+    diagramCaption: "Fig 5.3: Wireless Delivery Technologies & Circuit vs Packet Switching",
+    svg: `<svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="155" rx="12" fill="var(--svg-bg)"/>
+      <rect x="35" y="34" width="330" height="86" rx="12" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="200" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">Circuit Switching (Legacy Voice)</text>
+      <text x="200" y="84" text-anchor="middle" font-size="11" fill="var(--svg-text)">Dedicated End-to-End Path Reserved</text>
+      <text x="200" y="104" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Fixed Bandwidth • Idle Time Wasted</text>
+
+      <rect x="395" y="34" width="330" height="86" rx="12" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="560" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">Packet Switching (4G/5G/Internet)</text>
+      <text x="560" y="84" text-anchor="middle" font-size="11" fill="var(--svg-text)">Data Split into Independent IP Packets</text>
+      <text x="560" y="104" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Shared Links • High Efficiency • Always-On</text>
+    </svg>`,
+    bullets: [
+      `<strong>Mobile Data Standards:</strong> Mobile IP (Home Agent/Foreign Agent), IEEE 802.11 (Wi-Fi), 3GPP LTE/5G, and legacy WAP.`,
+      `<strong>Wireless Delivery Tech:</strong> <strong>Cellular (3G/4G/5G)</strong> for wide mobility, <strong>Wi-Fi</strong> for high-speed indoor access, <strong>NFC/RFID</strong> for contactless payments, and <strong>Satellite</strong> for remote areas.`,
+      `<strong>Switching Methods:</strong> Circuit Switching (2G GSM voice), Packet Switching (GPRS/4G/5G data), and Message Switching (store-and-forward SMS).`
+    ],
+    tableHeaders: ["Basis of Differentiation", "Circuit Switching", "Packet Switching"],
+    tableRows: [
+      ["1. Path Setup", "Dedicated physical/logical circuit before transfer", "No dedicated path; packets routed dynamically"],
+      ["2. Bandwidth Usage", "Fixed reserved channel (wasted during silence)", "Shared dynamically; high link utilization"],
+      ["3. Data Unit", "Continuous bit stream", "Discrete packets with source/dest IP headers"],
+      ["4. Billing Model", "Charged by connection duration (minutes)", "Charged by data volume (MB / GB)"],
+      ["5. Delay &amp; Jitter", "Constant predictable delay once connected", "Variable latency due to queuing/routing"],
+      ["6. Fault Tolerance", "Link failure drops the entire call", "Packets automatically reroute around failures"],
+      ["7. Store &amp; Forward", "No intermediate buffering", "Routers buffer &amp; forward packets per hop"],
+      ["8. Telecom Generation", "1G / 2G GSM voice networks", "2.5G GPRS, 4G LTE, 5G &amp; the Internet"]
+    ],
+    realWorld: `<strong>4G VoLTE &amp; 5G</strong> carry both web browsing and voice calls over pure <strong>IP Packet Switching</strong>, replacing legacy circuit-switched 2G towers.`,
+    codeLang: "text",
+    code: `Wireless Spectrum: NFC (4cm) -> Bluetooth (10m) -> Wi-Fi (100m) -> 4G/5G (10km) -> Satellite`
+  },
+  {
+    id: "u5-pcs-3g-4g",
+    unit: 5,
+    title: "Personal Communication Services (PCS) & 3G/4G Telecom Impact",
+    subtitle: "PCS Anytime-Anywhere Mobility & How 3G/4G Transformed Telecom Business",
+    years: "2023 ND 5(b) [8M], 2025 ND 5(d) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">Personal Communication Services (PCS)</u> is a suite of digital wireless services providing <u class="kw">person-to-person mobility</u>—allowing users to communicate anytime, anywhere using a single personal identifier across cellular and cordless networks. The rollout of <u class="kw">3G and 4G LTE</u> shifted telecom business models from voice-centric billing to high-speed mobile data, video streaming, and app ecosystems.`,
+    diagramCaption: "Fig 5.4: Evolution from 2G Voice to 3G/4G Data-Driven Telecom Business",
+    svg: `<svg viewBox="0 0 760 155" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="155" rx="12" fill="var(--svg-bg)"/>
+      <rect x="30" y="40" width="160" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="110" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">2G / PCS Era</text>
+      <text x="110" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Voice + SMS (1900 MHz)</text>
+      <line x1="190" y1="77" x2="225" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="225" y="40" width="165" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="307" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-border)">3G (UMTS/HSPA)</text>
+      <text x="307" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">Mobile Web &amp; Video (2Mbps)</text>
+      <line x1="390" y1="77" x2="425" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="425" y="40" width="165" height="74" rx="10" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)"/>
+      <text x="507" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">4G LTE (All-IP)</text>
+      <text x="507" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">100Mbps • OTT &amp; UPI Boom</text>
+      <line x1="590" y1="77" x2="620" y2="77" stroke="var(--svg-accent)" stroke-width="2"/>
+      <rect x="620" y="40" width="110" height="74" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+      <text x="675" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-text)">5G Era</text>
+      <text x="675" y="88" text-anchor="middle" font-size="10" fill="var(--svg-muted)">IoT &amp; Ultra-Low</text>
+    </svg>`,
+    bullets: [
+      `<strong>PCS Features:</strong> Operating in 1850–1990 MHz bands, PCS supports terminal mobility, personal number portability, roaming, voicemail, and caller ID.`,
+      `<strong>3G Business Impact:</strong> Introduced mobile broadband (384 kbps–21 Mbps), sparking early app stores, mobile banking, and data-pack ARPU.`,
+      `<strong>4G Business Impact:</strong> All-IP architecture (100+ Mbps) made voice free (VoLTE), disrupted SMS via OTT apps (WhatsApp), and unlocked HD video, UPI, and M-Commerce at mass scale.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "3G Mobile Services", "4G LTE Mobile Services"],
+    tableRows: [
+      ["1. Core Architecture", "Hybrid Circuit (Voice) + Packet (Data)", "Pure All-IP Packet-Switched Network"],
+      ["2. Peak Data Speed", "2 Mbps – 42 Mbps (HSPA+)", "100 Mbps – 1 Gbps (LTE-Advanced)"],
+      ["3. Latency", "~100–200 ms", "Low (~20–50 ms)"],
+      ["4. Voice Technology", "Circuit-switched cellular voice", "VoLTE (Voice over LTE packets)"],
+      ["5. Telecom Revenue Model", "Per-minute voice + expensive MB packs", "Unlimited voice + bundled high-GB data plans"],
+      ["6. OTT Ecosystem", "Basic mobile browsing &amp; email", "HD streaming, WhatsApp, UPI &amp; quick-commerce"],
+      ["7. Spectral Efficiency", "Moderate (CDMA / WCDMA)", "High (OFDMA &amp; MIMO antennas)"],
+      ["8. M-Commerce Impact", "Enabled early mobile websites", "Powered mass smartphone e-commerce boom"]
+    ],
+    realWorld: `<strong>Reliance Jio's 4G LTE launch</strong> in India bundled free VoLTE voice with cheap 4G data, transforming India into the world's largest mobile-data and UPI market.`,
+    codeLang: "text",
+    code: `Telecom Revenue Shift: Voice Minutes (2G) -> Data Packs (3G) -> Digital Ecosystem & OTT (4G)`
+  },
+  {
+    id: "u5-web-security-protocols",
+    unit: 5,
+    title: "Security Protocols for Web Commerce (SSL/TLS & SET)",
+    subtitle: "SSL/TLS Handshake, SET Dual Signatures, HTTPS & S-HTTP",
+    years: "2023 ND 5(d) [8M], 2025 ND 5(c) [8M]",
+    freq: 2,
+    marks: "8M",
+    def: `<u class="kw">Web Commerce Security Protocols</u> protect online shopping sessions and payments against eavesdropping and tampering. <u class="kw">SSL/TLS (used in HTTPS)</u> creates an encrypted transport tunnel between browser and merchant server, while <u class="kw">SET (Secure Electronic Transaction)</u> uses <u class="kw">Dual Signatures</u> so merchants see order details without ever seeing the buyer's card number.`,
+    diagramCaption: "Fig 5.5: SSL/TLS Encrypted Channel vs SET Dual-Signature Architecture",
+    svg: `<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="760" height="160" rx="12" fill="var(--svg-bg)"/>
+      <rect x="35" y="34" width="330" height="90" rx="12" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6"/>
+      <text x="200" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-border)">SSL / TLS (HTTPS)</text>
+      <text x="200" y="84" text-anchor="middle" font-size="11" fill="var(--svg-text)">Browser ⇄ Encrypted Tunnel ⇄ Merchant</text>
+      <text x="200" y="104" text-anchor="middle" font-size="10" fill="var(--svg-muted)">X.509 Server Cert + AES Session Key</text>
+
+      <rect x="395" y="34" width="330" height="90" rx="12" fill="var(--svg-accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+      <text x="560" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-text)">SET (Dual Signature)</text>
+      <text x="560" y="84" text-anchor="middle" font-size="11" fill="var(--svg-text)">Order Info → Merchant | Card Info → Bank</text>
+      <text x="560" y="104" text-anchor="middle" font-size="10" fill="var(--svg-muted)">3-Party Trust + Privacy Separation</text>
+    </svg>`,
+    bullets: [
+      `<strong>SSL / TLS (Transport Layer Security):</strong> Handshake authenticates server via X.509 certificate, negotiates symmetric session keys (AES-GCM), and encrypts all HTTP traffic (HTTPS).`,
+      `<strong>SET (Secure Electronic Transaction):</strong> Developed by Visa/MasterCard; links Customer, Merchant, and Payment Gateway using Dual Signatures so neither party sees unauthorized data.`,
+      `<strong>S-HTTP (Secure HTTP):</strong> Message-level security encrypting individual HTTP documents rather than the entire TCP connection.`
+    ],
+    tableHeaders: ["Basis of Differentiation", "SSL / TLS (HTTPS)", "SET (Secure Electronic Transaction)"],
+    tableRows: [
+      ["1. Layer of Operation", "Transport / Session layer (secures TCP)", "Application layer (secures payment messages)"],
+      ["2. Parties Involved", "2-Party (Client Browser &amp; Web Server)", "3-Party (Customer, Merchant &amp; Bank Gateway)"],
+      ["3. Card Privacy", "Merchant server decrypts &amp; sees card info", "Merchant never sees raw card number (Bank only)"],
+      ["4. Client Certificate", "Optional (usually server-cert only)", "Mandatory digital certificates for all 3 parties"],
+      ["5. Key Mechanism", "Handshake + Symmetric Session Encryption", "Dual Signature linking Order &amp; Payment hashes"],
+      ["6. Performance", "Fast, lightweight; built into every browser", "Heavy PKI overhead; required special wallet"],
+      ["7. Scope", "Secures entire website (login, search, pay)", "Secures strictly credit-card payment messages"],
+      ["8. Industry Adoption", "Universal web standard (TLS 1.3)", "Superseded by 3D Secure + TLS + Tokenization"]
+    ],
+    realWorld: `Modern e-commerce combines <strong>TLS 1.3 (HTTPS)</strong> for transport security with <strong>3D Secure 2.0 + Network Tokenization</strong> to achieve SET-like card privacy without client-side wallets.`,
+    codeLang: "text",
+    code: `SET Dual Signature: DS = Sign_Priv( H(H(Payment_Info) || H(Order_Info)) )`
+  }
+];
+
+// =========================================================================
+
+// Exact 59-Question Inventory from PYQ ECOMMERCE.pdf (2023, 2024, 2025)
+const ALL_59_PYQS = [
+  // UNIT 1 (12 Qs)
+  { unit: 1, year: "2025", q: "1(a) What is E-commerce? (4M)", target: "u1-ecom-drivers-barriers" },
+  { unit: 1, year: "2025", q: "1(b) Explain the concept of industrial framework of e-commerce. (8M)", target: "u1-arch-framework" },
+  { unit: 1, year: "2025", q: "1(c) Explain Inter-organizational and Intra-organizational E-commerce. (8M)", target: "u1-org-apps" },
+  { unit: 1, year: "2025", q: "1(d) Explain the driving force behind e-commerce. (8M)", target: "u1-ecom-drivers-barriers" },
+  { unit: 1, year: "2024", q: "1(a) What are the barriers to E-Commerce? (4M)", target: "u1-ecom-drivers-barriers" },
+  { unit: 1, year: "2024", q: "1(b) What is E-commerce? Explain its process & key drivers. (8M)", target: "u1-ecom-drivers-barriers" },
+  { unit: 1, year: "2024", q: "1(c) Classify the framework of E-Commerce. (8M)", target: "u1-arch-framework" },
+  { unit: 1, year: "2024", q: "1(d) Discuss the consumer to business (C2B) E-commerce with example. (8M)", target: "u1-c2b-sun-b2b" },
+  { unit: 1, year: "2023", q: "1(a) Define E-commerce? (4M)", target: "u1-ecom-drivers-barriers" },
+  { unit: 1, year: "2023", q: "1(b) Explain the architecture framework for E-commerce with diagram. (8M)", target: "u1-arch-framework" },
+  { unit: 1, year: "2023", q: "1(c) Explain E-commerce organizational application. (8M)", target: "u1-org-apps" },
+  { unit: 1, year: "2023", q: "1(d) Consider Sun Microsystems as scene and develop a B2B solution. (8M)", target: "u1-c2b-sun-b2b" },
+
+  // UNIT 2 (12 Qs)
+  { unit: 2, year: "2025", q: "2(a) What are the functions of network layer in TCP/IP reference model? (4M)", target: "u2-tcpip-osi" },
+  { unit: 2, year: "2025", q: "2(b) What is DNS? How it works? Explain. (8M)", target: "u2-dns" },
+  { unit: 2, year: "2025", q: "2(c) Explain Ethernet (IEEE 802.3) LAN. (8M)", target: "u2-ethernet-8023" },
+  { unit: 2, year: "2025", q: "2(d) Differentiate TCP/IP reference model with OSI reference model. (8M)", target: "u2-tcpip-osi" },
+  { unit: 2, year: "2024", q: "2(a) Make the architecture of LAN. (4M)", target: "u2-lan-wan-man-han" },
+  { unit: 2, year: "2024", q: "2(b) Elaborate the TCP/IP reference model with proper neat sketch. (8M)", target: "u2-tcpip-osi" },
+  { unit: 2, year: "2024", q: "2(c) Discuss the Ethernet (IEEE 802.3) frame format with proper neat sketch. (8M)", target: "u2-ethernet-8023" },
+  { unit: 2, year: "2024", q: "2(d) What is domain name server and how does DNS work? (8M)", target: "u2-dns" },
+  { unit: 2, year: "2023", q: "2(a) Define LAN, WAN, MAN and HAN. (4M)", target: "u2-lan-wan-man-han" },
+  { unit: 2, year: "2023", q: "2(b) Explain domain name server and its advantages. (8M)", target: "u2-dns" },
+  { unit: 2, year: "2023", q: "2(c) Discuss the concept of HTTP and web service implementation. (8M)", target: "u4-cgi-webservices" },
+  { unit: 2, year: "2023", q: "2(d) Draw TCP/IP reference model w.r.t. E-commerce like IndiaTimes & explain. (8M)", target: "u2-tcpip-osi" },
+
+  // UNIT 3 (12 Qs)
+  { unit: 3, year: "2025", q: "3(a) Define e-payment system and what are its advantages? (4M)", target: "u3-eps-traditional" },
+  { unit: 3, year: "2025", q: "3(b) Explain Digital token based e-payment. (8M)", target: "u3-digital-token" },
+  { unit: 3, year: "2025", q: "3(c) Explain the risk associated with electronic payment system & remedy. (8M)", target: "u3-eps-threats-firewall" },
+  { unit: 3, year: "2025", q: "3(d) Explain different types of electronic payment. (8M)", target: "u3-types-irctc" },
+  { unit: 3, year: "2024", q: "3(a) What is digital token based electronic payment system? (4M)", target: "u3-digital-token" },
+  { unit: 3, year: "2024", q: "3(b) Define EPS. What are the needs and components of EPS? (8M)", target: "u3-eps-traditional" },
+  { unit: 3, year: "2024", q: "3(c) Develop procedure for online credit card system in e-commerce. (8M)", target: "u3-credit-card" },
+  { unit: 3, year: "2024", q: "3(d) Distinguish between traditional payment system and electronic payment system. (8M)", target: "u3-eps-traditional" },
+  { unit: 3, year: "2023", q: "3(a) What type of e-payment system has been adopted by IRCTC? (4M)", target: "u3-types-irctc" },
+  { unit: 3, year: "2023", q: "3(b) What is credit card fraud, how to overcome it, and pros/cons of credit card? (8M)", target: "u3-credit-card" },
+  { unit: 3, year: "2023", q: "3(c) Risks identified during e-payment system if firewall are not enabled. (8M)", target: "u3-eps-threats-firewall" },
+  { unit: 3, year: "2023", q: "3(d) Explain the security threats associated with e-payment system. (8M)", target: "u3-eps-threats-firewall" },
+
+  // UNIT 4 (12 Qs)
+  { unit: 4, year: "2025", q: "4(a) Define FTP and HTTP. (4M)", target: "u4-http-ftp-email" },
+  { unit: 4, year: "2025", q: "4(b) Write short notes on: (i) Email (ii) Web browser. (8M)", target: "u4-http-ftp-email" },
+  { unit: 4, year: "2025", q: "4(c) Explain Common Gateway Interface (CGI). (8M)", target: "u4-cgi-webservices" },
+  { unit: 4, year: "2025", q: "4(d) Explain information publishing. (8M)", target: "u4-publishing-webserver" },
+  { unit: 4, year: "2024", q: "4(a) What is web browser? (4M)", target: "u4-browser-html" },
+  { unit: 4, year: "2024", q: "4(b) Write HTML elements to create a web site. (8M)", target: "u4-browser-html" },
+  { unit: 4, year: "2024", q: "4(c) Illustrate the working principles of web server with example. (8M)", target: "u4-publishing-webserver" },
+  { unit: 4, year: "2024", q: "4(d) Steps followed for implementation of web services with proper neat sketch. (8M)", target: "u4-cgi-webservices" },
+  { unit: 4, year: "2023", q: "4(a) What do you understand by HTTP and FTP? (4M)", target: "u4-http-ftp-email" },
+  { unit: 4, year: "2023", q: "4(b) Explain the information publishing. (8M)", target: "u4-publishing-webserver" },
+  { unit: 4, year: "2023", q: "4(c) How does a LAN architecture affect the backbone of E-commerce industry? (8M)", target: "u2-lan-wan-man-han" },
+  { unit: 4, year: "2023", q: "4(d) Explain the role of e-mail into distributing information. (8M)", target: "u4-http-ftp-email" },
+
+  // UNIT 5 (11 Qs)
+  { unit: 5, year: "2025", q: "5(a) Write the goals of mobile commerce. (4M)", target: "u5-mcommerce-pda" },
+  { unit: 5, year: "2025", q: "5(b) Explain mobile commerce framework. (8M)", target: "u5-mcommerce-framework" },
+  { unit: 5, year: "2025", q: "5(c) Explain the security protocols for web commerce. (8M)", target: "u5-web-security-protocols" },
+  { unit: 5, year: "2025", q: "5(d) What is personal communication services (PCS)? Explain in detail. (8M)", target: "u5-pcs-3g-4g" },
+  { unit: 5, year: "2024", q: "5(a) Discuss the mobile data internetworking standards. (4M)", target: "u5-wireless-switching" },
+  { unit: 5, year: "2024", q: "5(b) Explain the architecture of mobile computing framework with neat diagram. (8M)", target: "u5-mcommerce-framework" },
+  { unit: 5, year: "2024", q: "5(c) Discuss the different wireless delivery technology and switching method. (8M)", target: "u5-wireless-switching" },
+  { unit: 5, year: "2023", q: "5(a) What is the role of PDA in e-commerce? (4M)", target: "u5-mcommerce-pda" },
+  { unit: 5, year: "2023", q: "5(b) Impact of 3G services and consequently 4G on mobile telecom business. (8M)", target: "u5-pcs-3g-4g" },
+  { unit: 5, year: "2023", q: "5(c) Discuss the role of mobile communication into implementation of e-commerce. (8M)", target: "u5-mcommerce-pda" },
+  { unit: 5, year: "2023", q: "5(d) Explain security protocol for web commerce. (8M)", target: "u5-web-security-protocols" }
+];
+
+// STATE & PERSISTENCE
+// =========================================================================
+let state = {
+  theme: "light",
+  unit: "ALL",
+  year: "ALL",
+  filter: "all",
+  search: "",
+  activeId: null,
+  mastered: new Set()
+};
+
+try {
+  const savedTheme = localStorage.getItem("ecom_theme");
+  if (savedTheme === "dark" || savedTheme === "light") state.theme = savedTheme;
+  const savedMastered = JSON.parse(localStorage.getItem("ecom_mastered") || "[]");
+  if (Array.isArray(savedMastered)) state.mastered = new Set(savedMastered);
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem("ecom_theme", state.theme);
+    localStorage.setItem("ecom_mastered", JSON.stringify([...state.mastered]));
+  } catch (e) {}
+}
+
+// =========================================================================
+// THEME TOGGLER (Warm Paper & Forest Light <-> Golden Black Dark)
+// =========================================================================
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
+  if (state.theme === "dark") {
+    icon.textContent = "☀️";
+    label.textContent = "Warm Paper";
+  } else {
+    icon.textContent = "🌙";
+    label.textContent = "Golden Black";
+  }
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "light" ? "dark" : "light";
+  applyTheme();
+  saveState();
+}
+
+// =========================================================================
+// FILTERING & RENDERING
+// =========================================================================
+function getFilteredItems() {
+  return PYQ_DATA.filter(item => {
+    if (state.unit !== "ALL" && String(item.unit) !== state.unit) return false;
+    if (state.year !== "ALL" && !item.years.includes(state.year)) return false;
+    if (state.filter === "high" && item.freq < 2) return false;
+    if (state.filter === "mastered" && !state.mastered.has(item.id)) return false;
+    if (state.filter === "unmastered" && state.mastered.has(item.id)) return false;
+    if (state.search.trim()) {
+      const q = state.search.toLowerCase();
+      const mapped = ALL_59_PYQS.filter(p => p.target === item.id).map(p => p.year + " " + p.q).join(" ");
+      const hay = `${item.title} ${item.subtitle} ${item.years} ${item.def} ${mapped}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function updateProgressUI() {
+  const total = PYQ_DATA.length;
+  const done = state.mastered.size;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressText").textContent = `${done} / ${total} Mastered`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+  const allChip = document.querySelector('.filter-chip[data-filter="all"]');
+  if (allChip) allChip.textContent = `All (${total})`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById("cardsGrid");
+  const items = getFilteredItems();
+  updateProgressUI();
+
+  if (items.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <h3 class="serif" style="font-size:20px; margin-bottom:6px;">No matching PYQs found</h3>
+      <p>Try clearing your search or switching back to All Units.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map(item => {
+    const isFeatured = item.freq >= 3;
+    const isDone = state.mastered.has(item.id);
+    return `
+      <div class="q-card ${isFeatured ? "featured" : ""}">
+        ${isFeatured ? `<div class="featured-badge">🔥 Repeated Every Year (${item.freq}/3 Papers)</div>` : ""}
+        <div class="q-card-top">
+          <span class="q-unit-tag">Unit ${["I","II","III","IV","V"][item.unit - 1]} • ${item.marks}</span>
+          <h3 class="q-card-title">${item.title}</h3>
+          <p class="q-card-sub">${item.subtitle}</p>
+        </div>
+
+        <ul class="q-meta-list">
+          <li><span class="q-meta-label">Frequency</span><strong>${item.freq} / 3 Papers</strong></li>
+          <li><span class="q-meta-label">Diagram</span><span>Neat SVG Included</span></li>
+          <li><span class="q-meta-label">Comparison</span><span>8-Point Table Ready</span></li>
+          <li><span class="q-meta-label">Appeared</span><span style="text-align:right; max-width:175px; font-size:11.5px;">${item.years}</span></li>
+        </ul>
+
+        <div class="q-card-actions">
+          <button class="btn-open" data-open="${item.id}">Open 1-Page Answer →</button>
+          <button class="btn-master ${isDone ? "done" : ""}" data-master="${item.id}" title="Mark as Mastered">
+            ${isDone ? "✓" : "○"}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openSinglePage(id) {
+  const item = PYQ_DATA.find(x => x.id === id);
+  if (!item) return;
+  state.activeId = id;
+  document.getElementById("indexView").style.display = "none";
+  document.getElementById("heroSection").style.display = "none";
+  const sp = document.getElementById("singlePageView");
+  sp.classList.add("active");
+
+  const isDone = state.mastered.has(item.id);
+  const sheetBtn = document.getElementById("btnSheetMaster");
+  sheetBtn.textContent = isDone ? "✅ Mastered" : "✓ Mark Mastered";
+
+  const unitRoman = ["I","II","III","IV","V"][item.unit - 1];
+  document.getElementById("answerSheetContent").innerHTML = `
+    <header class="sheet-header">
+      <div class="sheet-badges">
+        <span class="badge badge-accent">Unit ${unitRoman}</span>
+        <span class="badge">${item.marks} Question</span>
+        <span class="badge">🔥 Appeared in ${item.freq}/3 Papers</span>
+      </div>
+      <h2 class="sheet-title">${item.title}</h2>
+      <p class="sheet-pyq-years"><strong>PYQ History:</strong> ${item.years}</p>
+      <div class="exact-pyq-box">
+        <h4>Exact PYQ Questions Covered by This Page</h4>
+        <ul>
+          ${ALL_59_PYQS.filter(p => p.target === item.id).map(p => `<li><strong>${p.year}:</strong> ${p.q}</li>`).join("")}
+        </ul>
+      </div>
+    </header>
+
+    <section class="step-block">
+      <div class="step-heading"><span class="step-num">1</span> Definition &amp; Purpose (Underline Keywords in Exam)</div>
+      <p style="font-size:15px; color:var(--text-secondary);">${item.def}</p>
+    </section>
+
+    <section class="step-block">
+      <div class="step-heading"><span class="step-num">2</span> Standard Architecture / Flow Diagram</div>
+      <div class="diagram-box">
+        ${item.svg}
+        <div class="diagram-caption">${item.diagramCaption}</div>
+      </div>
+    </section>
+
+    <section class="step-block">
+      <div class="step-heading"><span class="step-num">3</span> Key Components &amp; Working Principle</div>
+      <ul class="bullet-list">
+        ${item.bullets.map(b => `<li>${b}</li>`).join("")}
+      </ul>
+    </section>
+
+    <section class="step-block">
+      <div class="step-heading"><span class="step-num">4</span> 8-Point Structured Comparison / Differentiation Table</div>
+      <div class="table-wrap">
+        <table class="diff-table">
+          <thead>
+            <tr>${item.tableHeaders.map(h => `<th>${h}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${item.tableRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="step-block" style="margin-bottom:0;">
+      <div class="step-heading"><span class="step-num">5</span> Real-World Application &amp; Practical Example</div>
+      <div class="real-life-box">${item.realWorld}</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <span>${item.codeLang.toUpperCase()} Reference</span>
+          <button class="copy-btn" id="btnCopyCode">Copy Snippet</button>
+        </div>
+        <pre class="code-block" id="codeSnippet">${item.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+      </div>
+    </section>
+  `;
+
+  const copyBtn = document.getElementById("btnCopyCode");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const txt = item.code;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => { copyBtn.textContent = "Copied ✓"; });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        copyBtn.textContent = "Copied ✓";
+      }
+      setTimeout(() => { copyBtn.textContent = "Copy Snippet"; }, 1800);
+    });
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backToGrid() {
+  state.activeId = null;
+  document.getElementById("singlePageView").classList.remove("active");
+  document.getElementById("indexView").style.display = "block";
+  document.getElementById("heroSection").style.display = "block";
+  renderGrid();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function navigateRelative(delta) {
+  if (!state.activeId) return;
+  const idx = PYQ_DATA.findIndex(x => x.id === state.activeId);
+  const nextIdx = (idx + delta + PYQ_DATA.length) % PYQ_DATA.length;
+  openSinglePage(PYQ_DATA[nextIdx].id);
+}
+
+function toggleMaster(id) {
+  if (state.mastered.has(id)) state.mastered.delete(id);
+  else state.mastered.add(id);
+  saveState();
+  if (state.activeId === id) {
+    document.getElementById("btnSheetMaster").textContent = state.mastered.has(id) ? "✅ Mastered" : "✓ Mark Mastered";
+  }
+  updateProgressUI();
+  if (!state.activeId) renderGrid();
+}
+
+// =========================================================================
+// EVENT WIRING
+// =========================================================================
+document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+document.getElementById("dockTheme").addEventListener("click", toggleTheme);
+
+document.getElementById("unitNav").addEventListener("click", e => {
+  const btn = e.target.closest(".nav-btn");
+  if (!btn) return;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  state.unit = btn.dataset.unit;
+  if (state.activeId) backToGrid();
+  else renderGrid();
+});
+
+document.querySelectorAll(".status-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".status-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.filter = chip.dataset.filter;
+    renderGrid();
+  });
+});
+
+document.querySelectorAll(".year-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".year-chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.year = chip.dataset.year;
+    renderGrid();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  renderGrid();
+});
+
+document.getElementById("cardsGrid").addEventListener("click", e => {
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) return openSinglePage(openBtn.dataset.open);
+  const masterBtn = e.target.closest("[data-master]");
+  if (masterBtn) return toggleMaster(masterBtn.dataset.master);
+});
+
+document.getElementById("brandHome").addEventListener("click", e => {
+  e.preventDefault();
+  backToGrid();
+});
+
+document.getElementById("btnBackToGrid").addEventListener("click", backToGrid);
+document.getElementById("btnBackBottom").addEventListener("click", backToGrid);
+document.getElementById("btnPrevQ").addEventListener("click", () => navigateRelative(-1));
+document.getElementById("btnPrevBottom").addEventListener("click", () => navigateRelative(-1));
+document.getElementById("btnNextQ").addEventListener("click", () => navigateRelative(1));
+document.getElementById("btnNextBottom").addEventListener("click", () => navigateRelative(1));
+document.getElementById("btnPrintSheet").addEventListener("click", () => window.print());
+document.getElementById("btnSheetMaster").addEventListener("click", () => {
+  if (state.activeId) toggleMaster(state.activeId);
+});
+
+const analysisModal = document.getElementById("analysisModal");
+function openAnalysisModal() {
+  const units = [1, 2, 3, 4, 5];
+  const romans = ["I", "II", "III", "IV", "V"];
+  document.getElementById("analysisContent").innerHTML = units.map((u, idx) => {
+    const list = ALL_59_PYQS.filter(p => p.unit === u);
+    return `<div class="analysis-unit-card">
+      <div class="analysis-unit-title"><span>Unit ${romans[idx]}</span><span>${list.length} PYQ Questions (2023–2025)</span></div>
+      <div class="analysis-list">
+        ${list.map(p => `<div class="analysis-row">
+          <span class="analysis-qmeta">${p.year}</span>
+          <span class="analysis-qtext">${p.q}</span>
+          <button class="btn-outline" style="padding:4px 10px; font-size:12px;" data-jump="${p.target}">Answer →</button>
+        </div>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  analysisModal.classList.add("open");
+}
+
+document.getElementById("btnOpenAnalysis").addEventListener("click", openAnalysisModal);
+document.getElementById("btnNavAnalysis").addEventListener("click", openAnalysisModal);
+document.getElementById("dockAnalysis").addEventListener("click", openAnalysisModal);
+document.getElementById("btnCloseAnalysis").addEventListener("click", () => analysisModal.classList.remove("open"));
+analysisModal.addEventListener("click", e => {
+  if (e.target === analysisModal) analysisModal.classList.remove("open");
+  const jump = e.target.closest("[data-jump]");
+  if (jump) {
+    analysisModal.classList.remove("open");
+    openSinglePage(jump.dataset.jump);
+  }
+});
+
+document.getElementById("dockGrid").addEventListener("click", backToGrid);
+document.getElementById("dockHighYield").addEventListener("click", () => {
+  if (state.activeId) backToGrid();
+  document.querySelector('.filter-chip[data-filter="high"]').click();
+});
+document.getElementById("dockRandom").addEventListener("click", () => {
+  const pick = PYQ_DATA[Math.floor(Math.random() * PYQ_DATA.length)];
+  openSinglePage(pick.id);
+});
+
+// Blueprint Modal
+const modal = document.getElementById("blueprintModal");
+document.getElementById("btnOpenBlueprint").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+document.getElementById("btnGotItModal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+// Initialize
+applyTheme();
+renderGrid();
+
+</script>
+</body>
+</html>
